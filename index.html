@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#F7F4EE" />
   <title>初见 · 女宝宝典籍起名书签</title>
   <meta name="description" content="现代东方新中式女宝宝起名与姓名评鉴：真实《诗经》《楚辞》《唐诗》《宋词》970篇典籍、14,631字康熙字典、真节气四柱八字、三才五格、周易本变卦与宣纸书签海报。" />
-  <script type="module" crossorigin src="./assets/index-Iq1IErd_.js"></script>
+  <script type="module" crossorigin src="./assets/index-CfBD9Auq.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-pinyin-C2vDp2iG.js">
   <link rel="modulepreload" crossorigin href="./assets/vendor-lunar-B2qY_kRP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-OdJ4jXU7.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-NirkgcPr.css">
 </head>
 <body>
   <!-- 顶部单行极简导航 -->
@@ -85,9 +85,17 @@
       <div class="results-bar">
         <p class="results-summary" id="resultsSummary">正在铺展宣纸书签…</p>
         <div class="results-tools">
+          <select id="sortOrderSelect" class="select-input sort-select" aria-label="排序方式">
+            <option value="score_desc">综合分从高到低</option>
+            <option value="bazi_desc">八字五行分从高到低</option>
+            <option value="wuge_desc">三才五格分从高到低</option>
+            <option value="zhouyi_desc">周易卦象分从高到低</option>
+            <option value="explore">随机灵感顺序</option>
+          </select>
+          <button type="button" class="text-btn" id="openScoreRuleBtn" style="white-space: nowrap;">评分怎么算？</button>
           <label class="search-inline">
             <span class="sr-only">按单字或诗句检索</span>
-            <input type="search" id="keywordInput" class="search-input" placeholder="在当前结果中搜字或诗句…" />
+            <input type="search" id="keywordInput" class="search-input" placeholder="搜字或诗句…" />
           </label>
         </div>
       </div>
@@ -416,6 +424,30 @@
       <div class="poster-actions">
         <a id="posterDownloadLink" class="seal-cta-btn" download="初见起名书签.png" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">下载高清书签图 (PNG)</a>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== 评分规则透明说明弹窗 ==================== -->
+  <div class="drawer-backdrop" id="ruleBackdrop" hidden></div>
+  <div class="poster-modal rule-modal" id="ruleModal" role="dialog" aria-modal="true" aria-labelledby="ruleModalTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="ruleModalTitle">综合评分是怎么算出来的？</h2>
+      <button type="button" class="icon-close-btn" id="closeRuleBtn" aria-label="关闭说明">✕</button>
+    </div>
+    <div class="drawer-body" style="padding: 18px 22px;">
+      <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 14px;">
+        本站所有分数均由 6 个维度按固定权重实时演算，无随机假分，每张卡片点「详评 →」都能看到完整公式与典籍原文：
+      </p>
+      <table class="wuge-mini-table">
+        <tbody>
+          <tr><th>音律内涵（30%）</th><td>声调平仄起伏、姓与名连读谐音排查、是否避开高频网红爆款字、970 篇古籍真实出处核验。</td></tr>
+          <tr><th>八字五行（20%）</th><td>由 <code>lunar-javascript</code> 按真实节气排四柱八字，统计五行偏缺/偏弱，名字补益喜用或两字相生加分。</td></tr>
+          <tr><th>三才五格（18%）</th><td>按康熙标准笔画（或现代简体）算天/人/地/外/总五格，对照 81 数理吉凶与 125 组三才配置表加权。</td></tr>
+          <tr><th>周易卦象（14%）</th><td>梅花易数笔画起卦（姓为上卦、名为下卦、总笔画定动爻），综合《周易》64 卦本卦（70%）与变卦（30%）吉凶。</td></tr>
+          <tr><th>生肖字根（10%）</th><td>按立春精准生肖对照开源 12 生肖喜忌字根库，逐字匹配康熙真实部首加减分。</td></tr>
+          <tr><th>星座契合（8%）</th><td>按出生公历月日匹配星座四象（火/土/风/水）与名字风格意象契合度。</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
