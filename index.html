@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAFBF9" />
+  <title>初见 · 女宝宝选名簿</title>
+  <meta name="description" content="为新生女宝宝打造的精致选名工具：支持自定义姓氏、避讳字与爆款字过滤、诗词出处解析、语音朗读试听与夫妻共同心动清单。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 顶部单行极简导航 -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#explore" class="brand" id="brandLink" aria-label="初见 · 女宝宝选名簿">
+        <span class="brand-seal" aria-hidden="true">初</span>
+        <span class="brand-title">初见选名簿</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <button type="button" class="nav-link is-active" data-view="explore">选名探索</button>
+        <button type="button" class="nav-link" data-view="custom">自由试评</button>
+        <button type="button" class="nav-link" data-view="shortlist">
+          心动清单<span class="nav-count" id="navShortlistCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 分享导入提示条（当通过微信分享链接打开时展示） -->
+  <div class="share-banner" id="shareBanner" hidden>
+    <div class="share-banner-inner">
+      <p id="shareBannerText">已载入家人分享的选名配置与心动清单，你可以继续标记心动并写下备注。</p>
+      <button type="button" class="text-btn" id="dismissShareBanner">知道了</button>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <!-- ==================== 视图一：选名探索 ==================== -->
+    <section class="view-section is-active" id="view-explore" aria-labelledby="exploreHeading">
+      <!-- 紧凑开篇与家庭偏好配置台（无冗长营销横幅，直入工作台） -->
+      <div class="studio-header">
+        <div class="studio-title-block">
+          <h1 id="exploreHeading">为女宝宝挑一个耐看一生的好名字</h1>
+          <p class="studio-desc">自定义姓氏与避讳字，兼顾音律平仄、真实诗词出处与低重名率，支持朗读试听与夫妻共同标记。</p>
+        </div>
+
+        <div class="family-bar" role="region" aria-label="家庭基础设定">
+          <div class="surname-field">
+            <label for="surnameInput" class="field-label">宝宝姓氏</label>
+            <div class="surname-input-wrap">
+              <input
+                type="text"
+                id="surnameInput"
+                class="surname-input"
+                maxlength="2"
+                value="杜"
+                placeholder="输入姓"
+                autocomplete="off"
+              />
+              <span class="surname-meta" id="surnameMeta">dù · 去声 · 7画</span>
+            </div>
+          </div>
+
+          <div class="style-field">
+            <span class="field-label">偏好风格</span>
+            <div class="segmented" id="styleSegmented" role="tablist" aria-label="命名风格筛选">
+              <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-style="all">全部</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-style="poetry">诗词典故</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-style="minimal">简约大气</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-style="graceful">温婉雅致</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-style="fresh">灵动清新</button>
+            </div>
+          </div>
+
+          <div class="studio-actions">
+            <button type="button" class="toggle-advanced-btn" id="toggleAdvancedBtn" aria-expanded="false" aria-controls="advancedPanel">
+              家庭约束与筛选
+              <span class="active-filter-dot" id="activeFilterDot" hidden></span>
+            </button>
+            <button type="button" class="primary-btn" id="shuffleBtn">换一批灵感</button>
+          </div>
+        </div>
+
+        <!-- 可展开的高级家庭对齐设置 -->
+        <div class="advanced-panel" id="advancedPanel" hidden>
+          <div class="advanced-grid">
+            <div class="adv-item">
+              <label for="birthDateInput" class="field-label">宝宝出生日期（用于八字、生肖与星座）</label>
+              <input
+                type="date"
+                id="birthDateInput"
+                class="text-input"
+                value="2026-12-31"
+              />
+            </div>
+
+            <div class="adv-item">
+              <label for="shichenSelect" class="field-label">出生时辰（可选，补全四柱时柱）</label>
+              <select id="shichenSelect" class="select-input">
+                <option value="-1">暂不确定时辰</option>
+                <option value="0">子时 (23:00-01:00)</option>
+                <option value="1">丑时 (01:00-03:00)</option>
+                <option value="2">寅时 (03:00-05:00)</option>
+                <option value="3">卯时 (05:00-07:00)</option>
+                <option value="4">辰时 (07:00-09:00)</option>
+                <option value="5">巳时 (09:00-11:00)</option>
+                <option value="6">午时 (11:00-13:00)</option>
+                <option value="7">未时 (13:00-15:00)</option>
+                <option value="8">申时 (15:00-17:00)</option>
+                <option value="9">酉时 (17:00-19:00)</option>
+                <option value="10">戌时 (19:00-21:00)</option>
+                <option value="11">亥时 (21:00-23:00)</option>
+              </select>
+            </div>
+
+            <div class="adv-item">
+              <label for="tabooInput" class="field-label">避讳字 / 长辈名用字（自动避开同音字）</label>
+              <input
+                type="text"
+                id="tabooInput"
+                class="text-input"
+                placeholder="例如：敏华兰（输入后自动隐藏冲突名字）"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="adv-item">
+              <label for="generationInput" class="field-label">字辈字（可选）</label>
+              <input
+                type="text"
+                id="generationInput"
+                class="text-input"
+                maxlength="1"
+                placeholder="如家族有固定字辈可填 1 个字"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="adv-item">
+              <label for="wuxingSelect" class="field-label">五行偏好（可选）</label>
+              <select id="wuxingSelect" class="select-input">
+                <option value="all">不限五行</option>
+                <option value="金">含「金」属性</option>
+                <option value="木">含「木」属性</option>
+                <option value="水">含「水」属性</option>
+                <option value="火">含「火」属性</option>
+                <option value="土">含「土」属性</option>
+              </select>
+            </div>
+
+            <div class="adv-item adv-switches">
+              <label class="switch-row">
+                <input type="checkbox" id="avoidPopularToggle" checked />
+                <span class="switch-track" aria-hidden="true"></span>
+                <span class="switch-text">避开高频爆款字（梓、萱、涵、桐、沐、汐等）</span>
+              </label>
+              <label class="switch-row">
+                <input type="checkbox" id="preferToneToggle" />
+                <span class="switch-track" aria-hidden="true"></span>
+                <span class="switch-text">优先展示平仄起伏最佳组合</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="quick-surname-row">
+            <span class="quick-label">快速切换常见姓氏：</span>
+            <div class="quick-surnames" id="quickSurnames"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 结果概览条 -->
+      <div class="results-bar">
+        <p class="results-summary" id="resultsSummary">正在加载名字库...</p>
+        <div class="results-tools">
+          <label class="search-inline">
+            <span class="sr-only">按字或寓意搜索</span>
+            <input type="search" id="keywordInput" class="search-input" placeholder="搜单字、诗句或寓意..." />
+          </label>
+        </div>
+      </div>
+
+      <!-- 名字画廊网格 -->
+      <div class="names-grid" id="namesGrid" aria-live="polite"></div>
+
+      <!-- 空状态 -->
+      <div class="empty-state" id="exploreEmpty" hidden>
+        <h2>当前筛选条件下暂无匹配名字</h2>
+        <p>可能是设置了较严格的字辈字或五行条件。你可以放宽筛选条件，或前往「自由试评」直接输入想到的字辈组合进行六维评测。</p>
+        <div class="empty-actions">
+          <button type="button" class="primary-btn" id="resetFiltersBtn">重置筛选条件</button>
+          <button type="button" class="ghost-btn" id="goCustomFromEmptyBtn">去自由试评组合</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图二：自由试评 ==================== -->
+    <section class="view-section" id="view-custom" aria-labelledby="customHeading" hidden>
+      <div class="section-intro">
+        <h2 id="customHeading">自由组合试评</h2>
+        <p>已有心仪的字、纪念日灵感或家族字辈？输入 1 到 2 个汉字，即刻结合当前姓氏完成音律、笔画、重名与长辈避讳六维体检。</p>
+      </div>
+
+      <div class="custom-lab">
+        <div class="custom-form-row">
+          <div class="custom-surname-box">
+            <span class="field-label">当前姓氏</span>
+            <div class="custom-surname-display" id="customSurnameDisplay">杜</div>
+          </div>
+          <div class="custom-input-box">
+            <label for="customNameInput" class="field-label">输入想试评的名字（1-2 个汉字）</label>
+            <input
+              type="text"
+              id="customNameInput"
+              class="custom-name-input"
+              maxlength="2"
+              placeholder="例如：知微、安澜、清晏"
+              autocomplete="off"
+            />
+          </div>
+          <button type="button" class="primary-btn custom-eval-btn" id="runCustomEvalBtn">立即六维体检</button>
+        </div>
+
+        <div class="custom-examples">
+          <span class="quick-label">试试这些思路：</span>
+          <button type="button" class="text-btn custom-sample" data-sample="依雯">依雯</button>
+          <button type="button" class="text-btn custom-sample" data-sample="知微">知微</button>
+          <button type="button" class="text-btn custom-sample" data-sample="若素">若素</button>
+          <button type="button" class="text-btn custom-sample" data-sample="安宁">安宁</button>
+          <button type="button" class="text-btn custom-sample" data-sample="一诺">一诺（看爆款预警）</button>
+        </div>
+      </div>
+
+      <div id="customResultContainer" class="custom-result-container"></div>
+    </section>
+
+    <!-- ==================== 视图三：心动清单（夫妻协同） ==================== -->
+    <section class="view-section" id="view-shortlist" aria-labelledby="shortlistHeading" hidden>
+      <div class="shortlist-header">
+        <div class="section-intro">
+          <h2 id="shortlistHeading">共同心动清单</h2>
+          <p>爸爸和妈妈可以分别点亮心动、写下想法，勾选 2 至 4 个名字并排对比，或生成链接直接发到微信群里继续商量。</p>
+        </div>
+        <div class="shortlist-actions" id="shortlistActions">
+          <button type="button" class="ghost-btn" id="compareBtn" disabled>并排对比（选 2-4 个）</button>
+          <button type="button" class="ghost-btn" id="copyTextBtn">复制微信文字清单</button>
+          <button type="button" class="primary-btn" id="shareLinkBtn">生成微信协同链接</button>
+        </div>
+      </div>
+
+      <!-- 对比面板（展开时显示） -->
+      <div class="compare-panel" id="comparePanel" hidden>
+        <div class="compare-panel-head">
+          <h3>候选名字横向对比</h3>
+          <button type="button" class="text-btn" id="closeCompareBtn">收起对比</button>
+        </div>
+        <div class="compare-table-wrap" id="compareTableWrap"></div>
+      </div>
+
+      <div class="shortlist-grid" id="shortlistGrid"></div>
+
+      <div class="empty-state" id="shortlistEmpty" hidden>
+        <h2>心动清单还是空的</h2>
+        <p>在「选名探索」或「自由试评」中点击名字右上角的朱砂印章，即可加入这里与家人一起投票备注。</p>
+        <button type="button" class="primary-btn" id="goExploreFromShortlist">去探索好名字</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 移动端底部快捷导航栏（微信内拇指友好） -->
+  <nav class="mobile-tabbar" aria-label="移动端导航">
+    <button type="button" class="tabbar-item is-active" data-view="explore">
+      <span>探索</span>
+    </button>
+    <button type="button" class="tabbar-item" data-view="custom">
+      <span>自由试评</span>
+    </button>
+    <button type="button" class="tabbar-item" data-view="shortlist">
+      <span>心动清单 (<b id="mobileShortlistCount">0</b>)</span>
+    </button>
+  </nav>
+
+  <!-- 六维体检详情抽屉 -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="detail-drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="drawerTitle">姓名六维体检</h2>
+      <button type="button" class="icon-close-btn" id="closeDrawerBtn" aria-label="关闭详情">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- 轻量 Toast 提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>初见选名簿 · 所有配置与心动记录均保存在本地浏览器，生成链接即可通过微信与家人同步。</p>
+      <p class="footer-note">提示：微信内置浏览器如限制网页语音合成，可点击右上角在系统浏览器打开试听，或直接按拼音声调朗读。</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
