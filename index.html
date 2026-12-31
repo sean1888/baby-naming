@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F7F4EE" />
   <title>初见 · 女宝宝典籍起名书签</title>
   <meta name="description" content="现代东方新中式女宝宝起名与姓名评鉴：真实《诗经》《楚辞》《唐诗》《宋词》970篇典籍、14,631字康熙字典、真节气四柱八字、三才五格、周易本变卦与宣纸书签海报。" />
-  <script type="module" crossorigin src="./assets/index-B_r0dkHO.js"></script>
+  <script type="module" crossorigin src="./assets/index-fqcagXw6.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-pinyin-C2vDp2iG.js">
   <link rel="modulepreload" crossorigin href="./assets/vendor-lunar-B2qY_kRP.js">
   <link rel="stylesheet" crossorigin href="./assets/index-CIMRkALT.css">
@@ -185,8 +185,8 @@
             <div class="custom-surname-display" id="customSurnameDisplay">杜</div>
           </div>
           <div class="custom-input-box">
-            <label for="customNameInput" class="field-label">输入想查的名字或单字（1–2 字或全名）</label>
-            <input type="text" id="customNameInput" class="custom-name-input" maxlength="4" placeholder="例如：依雯、佳宁、知微、清晏" autocomplete="off" />
+            <label for="customNameInput" class="field-label">名字或单字</label>
+            <input type="text" id="customNameInput" class="custom-name-input" maxlength="4" placeholder="如：依雯、佳宁、知微" autocomplete="off" />
           </div>
           <button type="button" class="seal-cta-btn custom-eval-btn" id="runCustomEvalBtn">查出处并评鉴</button>
         </div>
@@ -267,19 +267,19 @@
   <div class="drawer-backdrop" id="settingsBackdrop" hidden></div>
   <aside class="detail-drawer settings-drawer" id="settingsDrawer" role="dialog" aria-modal="true" aria-labelledby="settingsDrawerTitle" hidden>
     <div class="drawer-head">
-      <h2 id="settingsDrawerTitle">高级定制与真节气四柱命盘</h2>
+      <h2 id="settingsDrawerTitle">定制起名条件</h2>
       <button type="button" class="icon-close-btn" id="closeSettingsDrawerBtn" aria-label="关闭设置">✕</button>
     </div>
     <div class="drawer-body">
       <div class="settings-section">
-        <h3 class="settings-section-title">生辰八字与真节气排盘</h3>
+        <h3 class="settings-section-title">生辰八字</h3>
         <div class="settings-two-col">
           <div>
-            <label for="birthDateInput" class="field-label">出生公历日期</label>
+            <label for="birthDateInput" class="field-label">出生日期</label>
             <input type="date" id="birthDateInput" class="text-input" value="2026-12-31" />
           </div>
           <div>
-            <label for="shichenSelect" class="field-label">出生时辰（选填）</label>
+            <label for="shichenSelect" class="field-label">出生时辰</label>
             <select id="shichenSelect" class="select-input">
               <option value="-1">暂不确定时辰</option>
               <option value="0">子时 (23:00-01:00)</option>
@@ -305,10 +305,10 @@
       </div>
 
       <div class="settings-section">
-        <h3 class="settings-section-title">字数、数量与笔画口径</h3>
+        <h3 class="settings-section-title">字数与笔画</h3>
         <div class="settings-two-col">
           <div>
-            <span class="field-label">名字字数（不含姓）</span>
+            <span class="field-label">名字字数</span>
             <div class="segmented" id="nameLengthSegmented" role="tablist" aria-label="名字字数">
               <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-len="all">全部</button>
               <button type="button" class="seg-item" role="tab" aria-selected="false" data-len="2">2个字</button>
@@ -316,7 +316,7 @@
             </div>
           </div>
           <div>
-            <span class="field-label">五格与笔画口径</span>
+            <span class="field-label">笔画口径</span>
             <div class="segmented" id="strokeModeSegmented" role="tablist" aria-label="笔画口径">
               <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-mode="kangxi">康熙繁体</button>
               <button type="button" class="seg-item" role="tab" aria-selected="false" data-mode="simplified">现代简体</button>
@@ -324,51 +324,49 @@
           </div>
         </div>
 
-        <!-- 按总笔画数筛选（含姓氏，支持精确画数或范围） -->
         <div class="stroke-filter-block">
           <div class="pref-tags-head" style="margin-bottom: 8px;">
-            <span class="field-label" style="margin-bottom: 0;">按总笔画数筛选（含姓氏，按当前口径计算）</span>
+            <span class="field-label" style="margin-bottom: 0;">总笔画数</span>
             <div class="segmented" id="strokeFilterModeSegmented" role="tablist" aria-label="笔画筛选模式">
-              <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-sfmode="exact">精确画数</button>
-              <button type="button" class="seg-item" role="tab" aria-selected="false" data-sfmode="range">笔画范围</button>
+              <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-sfmode="exact">精确</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-sfmode="range">范围</button>
             </div>
           </div>
 
           <div id="strokeExactRow" class="stroke-input-row">
-            <input type="number" id="strokeExactInput" class="text-input" min="2" max="80" placeholder="输入总笔画数（如 24、28，留空不限）" inputmode="numeric" />
+            <input type="number" id="strokeExactInput" class="text-input" min="2" max="80" placeholder="总笔画数，如 24" inputmode="numeric" />
             <button type="button" class="ghost-btn" id="clearStrokeFilterBtn" style="flex-shrink: 0;">不限</button>
           </div>
 
           <div id="strokeRangeRow" class="stroke-range-row" hidden>
-            <input type="number" id="strokeMinInput" class="text-input" min="2" max="80" placeholder="最少画数" inputmode="numeric" />
+            <input type="number" id="strokeMinInput" class="text-input" min="2" max="80" placeholder="最少" inputmode="numeric" />
             <span style="color: var(--ink-muted);">至</span>
-            <input type="number" id="strokeMaxInput" class="text-input" min="2" max="80" placeholder="最多画数" inputmode="numeric" />
+            <input type="number" id="strokeMaxInput" class="text-input" min="2" max="80" placeholder="最多" inputmode="numeric" />
             <button type="button" class="ghost-btn" id="clearStrokeRangeBtn" style="flex-shrink: 0;">不限</button>
           </div>
 
           <div class="stroke-presets">
-            <span class="quick-label">快捷选画数：</span>
             <button type="button" class="text-btn js-stroke-preset" data-min="" data-max="">不限</button>
-            <button type="button" class="text-btn js-stroke-preset" data-min="2" data-max="20">好写(≤20画)</button>
-            <button type="button" class="text-btn js-stroke-preset" data-min="21" data-max="30">均衡(21-30画)</button>
-            <button type="button" class="text-btn js-stroke-preset" data-exact="24">正好24画</button>
-            <button type="button" class="text-btn js-stroke-preset" data-exact="28">正好28画</button>
+            <button type="button" class="text-btn js-stroke-preset" data-min="2" data-max="20">≤20画</button>
+            <button type="button" class="text-btn js-stroke-preset" data-min="21" data-max="30">21-30画</button>
+            <button type="button" class="text-btn js-stroke-preset" data-exact="24">24画</button>
+            <button type="button" class="text-btn js-stroke-preset" data-exact="28">28画</button>
           </div>
         </div>
 
         <div class="settings-two-col" style="margin-top: 14px;">
           <div>
-            <label for="generateCountInput" class="field-label">生成名字数量（无上限，支持最大组合数）</label>
+            <label for="generateCountInput" class="field-label">生成数量</label>
             <div class="count-control" style="width: 100%; justify-content: space-between;">
               <div style="display: flex; align-items: center; gap: 6px;">
                 <input type="number" id="generateCountInput" class="count-input" min="1" value="24" inputmode="numeric" style="width: 96px;" />
                 <span class="count-unit">个</span>
               </div>
-              <button type="button" class="count-max-btn" id="fillMaxCountBtn">填入最大组合数</button>
+              <button type="button" class="count-max-btn" id="fillMaxCountBtn">最大</button>
             </div>
           </div>
           <div>
-            <label for="wuxingSelect" class="field-label">五行筛选（可选）</label>
+            <label for="wuxingSelect" class="field-label">五行筛选</label>
             <select id="wuxingSelect" class="select-input">
               <option value="all">不限五行</option>
               <option value="金">名含「金」</option>
@@ -382,56 +380,56 @@
       </div>
 
       <div class="settings-section">
-        <h3 class="settings-section-title">父母避讳字与家族字辈</h3>
+        <h3 class="settings-section-title">避讳与字辈</h3>
         <div>
-          <label for="tabooInput" class="field-label">父母名字 / 避讳字（支持空格、,、/、顿号分隔，写入即严格避用）</label>
-          <input type="text" id="tabooInput" class="text-input" placeholder="例如：明华, 晓敏 / 建国 芳" autocomplete="off" />
-          <p class="rule-hint" id="tabooFeedback">未设置避讳字。</p>
+          <label for="tabooInput" class="field-label">父母名字 / 避讳字</label>
+          <input type="text" id="tabooInput" class="text-input" placeholder="如：明华, 晓敏 / 建国" autocomplete="off" />
+          <p class="rule-hint" id="tabooFeedback" hidden></p>
         </div>
 
         <div style="margin-top: 14px;">
-          <label for="generationInput" class="field-label">家族字辈排辈（选填，例如这一辈带「佳」）</label>
+          <label for="generationInput" class="field-label">家族字辈</label>
           <div class="gen-inline-row">
             <input type="text" id="generationInput" class="text-input gen-char-input" maxlength="1" placeholder="如：佳" autocomplete="off" />
             <select id="generationPosSelect" class="select-input" aria-label="字辈位置">
-              <option value="any">位置不限（佳X / X佳）</option>
-              <option value="first">固定中间字（姓+佳+X）</option>
-              <option value="second">固定末尾字（姓+X+佳）</option>
+              <option value="any">位置不限</option>
+              <option value="first">固定中间字</option>
+              <option value="second">固定末尾字</option>
             </select>
           </div>
-          <p class="rule-hint" id="genFeedback">填入字辈字后，系统会结合康熙全量字库与古诗词实时配名。</p>
+          <p class="rule-hint" id="genFeedback" hidden></p>
         </div>
       </div>
 
       <div class="settings-section">
         <div class="pref-tags-head">
-          <h3 class="settings-section-title" style="margin-bottom: 0;">取名偏好标签（多选 + 自定义）</h3>
-          <button type="button" class="text-btn" id="clearPrefTagsBtn" hidden>清空已选</button>
+          <h3 class="settings-section-title" style="margin-bottom: 0;">取名偏好</h3>
+          <button type="button" class="text-btn" id="clearPrefTagsBtn" hidden>清空</button>
         </div>
         <div class="pref-tags-wrap" id="prefTagsWrap" role="group" aria-label="取名偏好标签"></div>
         <div class="custom-tag-row">
-          <input type="text" id="customTagInput" class="text-input custom-tag-input" maxlength="10" placeholder="输入自定义偏好（如：向阳、清冷、星辰）回车添加…" autocomplete="off" />
+          <input type="text" id="customTagInput" class="text-input custom-tag-input" maxlength="10" placeholder="自定义偏好，回车添加…" autocomplete="off" />
           <button type="button" class="ghost-btn" id="addCustomTagBtn">添加</button>
         </div>
       </div>
 
       <div class="settings-section">
-        <h3 class="settings-section-title">避雷过滤开关</h3>
+        <h3 class="settings-section-title">过滤开关</h3>
         <div class="adv-switches">
           <label class="switch-row">
             <input type="checkbox" id="avoidPopularToggle" />
             <span class="switch-track" aria-hidden="true"></span>
-            <span class="switch-text">隐藏常见热门字（如梓、萱、涵、桐、沐、汐等）</span>
+            <span class="switch-text">隐藏常见热门字</span>
           </label>
           <label class="switch-row">
             <input type="checkbox" id="avoidTabooHomophoneToggle" checked />
             <span class="switch-track" aria-hidden="true"></span>
-            <span class="switch-text">同时避开父母/避讳字的同音字</span>
+            <span class="switch-text">避讳字同时避同音</span>
           </label>
           <label class="switch-row">
             <input type="checkbox" id="preferToneToggle" />
             <span class="switch-track" aria-hidden="true"></span>
-            <span class="switch-text">优先展示平仄起伏最佳组合</span>
+            <span class="switch-text">平仄起伏优先</span>
           </label>
         </div>
         <div class="quick-surname-row">
