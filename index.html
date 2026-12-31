@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#F7F4EE" />
   <title>初见 · 女宝宝典籍起名书签</title>
   <meta name="description" content="现代东方新中式女宝宝起名与姓名评鉴：真实《诗经》《楚辞》《唐诗》《宋词》970篇典籍、14,631字康熙字典、真节气四柱八字、三才五格、周易本变卦与宣纸书签海报。" />
-  <script type="module" crossorigin src="./assets/index-HrS7orUM.js"></script>
+  <script type="module" crossorigin src="./assets/index-DWx55EVk.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-pinyin-C2vDp2iG.js">
   <link rel="modulepreload" crossorigin href="./assets/vendor-lunar-B2qY_kRP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-B8RfzPVk.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CIMRkALT.css">
 </head>
 <body>
   <!-- 顶部单行极简导航 -->
@@ -68,15 +68,29 @@
         <button type="button" class="seal-cta-btn" id="shuffleBtn">换一批名字</button>
       </div>
 
-      <!-- 轻盈条件摘要条 + 高级定制与四柱命盘抽屉入口（告别首屏表单压迫感） -->
+      <!-- 一眼可懂的「定制取名条件」可点击卡片条（融合当前条件摘要 + 明确操作入口） -->
       <div class="capsule-summary-bar">
-        <div class="capsule-text" id="capsuleSummaryText">丙午马年 · 摩羯座 · 康熙标准 · 单双字全部 · 已避网红字 · 生成 24 个</div>
-        <div class="capsule-actions">
-          <button type="button" class="capsule-trigger" id="openSettingsDrawerBtn" aria-expanded="false" aria-controls="settingsDrawer">
-            生辰八字 / 笔画 / 字辈 / 避讳 / 数量设置
-            <span class="active-filter-dot" id="activeFilterDot" hidden></span>
-          </button>
-        </div>
+        <button type="button" class="settings-entry-card" id="openSettingsDrawerBtn" aria-expanded="false" aria-controls="settingsDrawer">
+          <div class="settings-entry-left">
+            <span class="settings-entry-title">
+              <svg class="settings-entry-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+              定制起名条件（生辰八字 · 笔画 · 字辈 · 避讳 · 数量）
+              <span class="active-filter-dot" id="activeFilterDot" hidden></span>
+            </span>
+            <span class="settings-entry-sub" id="capsuleSummaryText">丙午马年 · 摩羯座 · 康熙繁体 · 单双字全部 · 生成 24 个</span>
+          </div>
+          <span class="settings-entry-cta">去设置<span class="settings-entry-arrow" aria-hidden="true">›</span></span>
+        </button>
       </div>
     </section>
 
