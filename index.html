@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#F7F6F2" />
   <title>初见 · 典籍起名评鉴系统</title>
   <meta name="description" content="专业中文女宝宝起名与姓名评鉴系统：集成真节气四柱八字、14,631 字康熙笔画五行字库、三才五格、周易本变卦及 970 篇完整《诗经》《楚辞》《唐诗》《宋词》典籍检索。" />
-  <script type="module" crossorigin src="./assets/index-Cei1lk8Z.js"></script>
+  <script type="module" crossorigin src="./assets/index-CRxuaa4Z.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-pinyin-C2vDp2iG.js">
   <link rel="modulepreload" crossorigin href="./assets/vendor-lunar-B2qY_kRP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BOWIhhXQ.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-xrvKIebD.css">
 </head>
 <body>
   <!-- 顶部单行导航 -->
@@ -154,10 +154,23 @@
         </div>
 
         <div class="filter-right">
+          <div class="count-control" aria-label="生成名字数量设置">
+            <label for="generateCountInput" class="count-label">生成数量</label>
+            <input
+              type="number"
+              id="generateCountInput"
+              class="count-input"
+              min="1"
+              max="100"
+              value="12"
+              inputmode="numeric"
+            />
+            <span class="count-unit">个</span>
+          </div>
           <button type="button" class="ghost-btn" id="toggleAdvancedBtn" aria-expanded="false" aria-controls="advancedPanel">
             五行 / 同音 / 爆款设置<span class="active-filter-dot" id="activeFilterDot" hidden></span>
           </button>
-          <button type="button" class="primary-btn" id="shuffleBtn">换一批排序</button>
+          <button type="button" class="primary-btn" id="shuffleBtn">生成 12 个名字</button>
         </div>
       </div>
 
@@ -238,12 +251,25 @@
           <button type="button" class="seg-item" role="tab" aria-selected="false" data-book="3">《宋词三百首》</button>
         </div>
         <div class="filter-right">
+          <div class="count-control" aria-label="典籍生成数量设置">
+            <label for="poetryCountInput" class="count-label">生成数量</label>
+            <input
+              type="number"
+              id="poetryCountInput"
+              class="count-input"
+              min="1"
+              max="100"
+              value="12"
+              inputmode="numeric"
+            />
+            <span class="count-unit">个</span>
+          </div>
           <label class="switch-row">
             <input type="checkbox" id="poetryMatchBaziToggle" checked />
             <span class="switch-track" aria-hidden="true"></span>
             <span class="switch-text">优先补益八字喜用五行</span>
           </label>
-          <button type="button" class="primary-btn" id="regenPoetryBtn">换一批典籍采撷</button>
+          <button type="button" class="primary-btn" id="regenPoetryBtn">生成 12 个典籍名</button>
         </div>
       </div>
 
