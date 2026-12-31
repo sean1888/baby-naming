@@ -1,0 +1,27 @@
+{
+  "pollId": "ubqx5c",
+  "surname": "杜",
+  "birthDate": "2026-12-31",
+  "shichen": -1,
+  "strokeMode": "kangxi",
+  "maxPicks": 3,
+  "createdAt": "2026-12-31T14:29:31.947Z",
+  "candidates": [
+    {
+      "id": "com_ruoxi",
+      "givenName": "若溪",
+      "note": "爸爸妈妈都很喜欢"
+    },
+    {
+      "id": "qingwu",
+      "givenName": "青梧",
+      "note": "诗经出处很大气"
+    },
+    {
+      "id": "com_shuyao",
+      "givenName": "书瑶",
+      "note": "温润大方"
+    }
+  ],
+  "votes": {}
+}
