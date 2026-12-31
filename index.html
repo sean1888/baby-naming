@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#F7F6F2" />
   <title>初见 · 典籍起名评鉴系统</title>
   <meta name="description" content="专业中文女宝宝起名与姓名评鉴系统：集成真节气四柱八字、14,631 字康熙笔画五行字库、三才五格、周易本变卦及 970 篇完整《诗经》《楚辞》《唐诗》《宋词》典籍检索。" />
-  <script type="module" crossorigin src="./assets/index-Dkhep0wD.js"></script>
+  <script type="module" crossorigin src="./assets/index-BESaXRNj.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-pinyin-C2vDp2iG.js">
   <link rel="modulepreload" crossorigin href="./assets/vendor-lunar-B2qY_kRP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-C6AxLHcT.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BsjLX6c3.css">
 </head>
 <body>
   <!-- 顶部单行导航 -->
@@ -65,12 +65,21 @@
         </div>
 
         <div class="profile-cell">
-          <label for="birthDateInput" class="field-label">出生公历日期</label>
+          <span class="field-label">名字字数（不含姓）</span>
+          <div class="segmented" id="nameLengthSegmented" role="tablist" aria-label="名字字数选择">
+            <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-len="all">全部(1/2字)</button>
+            <button type="button" class="seg-item" role="tab" aria-selected="false" data-len="2">2个字</button>
+            <button type="button" class="seg-item" role="tab" aria-selected="false" data-len="1">1个字</button>
+          </div>
+        </div>
+
+        <div class="profile-cell">
+          <label for="birthDateInput" class="field-label">出生公历日期（八字/星座）</label>
           <input type="date" id="birthDateInput" class="text-input" value="2026-12-31" />
         </div>
 
         <div class="profile-cell">
-          <label for="shichenSelect" class="field-label">出生时辰（选填）</label>
+          <label for="shichenSelect" class="field-label">出生时辰（补全时柱）</label>
           <select id="shichenSelect" class="select-input">
             <option value="-1">暂不确定时辰</option>
             <option value="0">子时 (23:00-01:00)</option>
@@ -87,10 +96,40 @@
             <option value="11">亥时 (21:00-23:00)</option>
           </select>
         </div>
+      </div>
 
-        <div class="profile-cell">
-          <label for="tabooInput" class="field-label">长辈避讳字（自动避同音）</label>
-          <input type="text" id="tabooInput" class="text-input" placeholder="如：敏华兰" autocomplete="off" />
+      <!-- 家族排辈 + 父母姓名/忌讳字屏蔽 -->
+      <div class="family-rules-grid">
+        <div class="rule-cell">
+          <label for="tabooInput" class="field-label">父母名字 / 避讳字（支持空格、,、/、顿号分隔，写入即严格避用）</label>
+          <input type="text" id="tabooInput" class="text-input" placeholder="例如：明华, 晓敏 / 建国 芳" autocomplete="off" />
+          <p class="rule-hint" id="tabooFeedback">未设置避讳字；填写父母或长辈名后，包含其中任一字的名字将不会出现。</p>
+        </div>
+
+        <div class="rule-cell">
+          <label for="generationInput" class="field-label">家族字辈排辈（选填，例如这一辈带「佳」）</label>
+          <div class="gen-inline-row">
+            <input type="text" id="generationInput" class="text-input gen-char-input" maxlength="1" placeholder="如：佳" autocomplete="off" />
+            <select id="generationPosSelect" class="select-input" aria-label="字辈位置">
+              <option value="any">位置不限（佳X / X佳）</option>
+              <option value="first">固定中间字（姓+佳+X）</option>
+              <option value="second">固定末尾字（姓+X+佳）</option>
+            </select>
+          </div>
+          <p class="rule-hint" id="genFeedback">填入字辈字后，系统会自动从康熙全量字库与古诗词中为你实时配名。</p>
+        </div>
+      </div>
+
+      <!-- 取名偏好标签（支持多选 + 自定义填写标签） -->
+      <div class="pref-tags-block">
+        <div class="pref-tags-head">
+          <span class="field-label" style="margin-bottom: 0;">取名偏好标签（可多选，也支持自定义输入）</span>
+          <button type="button" class="text-btn" id="clearPrefTagsBtn" hidden>清空已选偏好</button>
+        </div>
+        <div class="pref-tags-wrap" id="prefTagsWrap" role="group" aria-label="取名偏好标签"></div>
+        <div class="custom-tag-row">
+          <input type="text" id="customTagInput" class="text-input custom-tag-input" maxlength="10" placeholder="输入自定义偏好关键词（如：向阳、清冷、星辰、健康）回车添加…" autocomplete="off" />
+          <button type="button" class="ghost-btn" id="addCustomTagBtn">添加偏好标签</button>
         </div>
       </div>
 
@@ -116,7 +155,7 @@
 
         <div class="filter-right">
           <button type="button" class="ghost-btn" id="toggleAdvancedBtn" aria-expanded="false" aria-controls="advancedPanel">
-            字辈 / 五行 / 爆款过滤<span class="active-filter-dot" id="activeFilterDot" hidden></span>
+            五行 / 同音 / 爆款设置<span class="active-filter-dot" id="activeFilterDot" hidden></span>
           </button>
           <button type="button" class="primary-btn" id="shuffleBtn">换一批排序</button>
         </div>
@@ -124,10 +163,6 @@
 
       <div class="advanced-panel" id="advancedPanel" hidden>
         <div class="advanced-grid">
-          <div class="adv-item">
-            <label for="generationInput" class="field-label">家族字辈（可选，限 1 字）</label>
-            <input type="text" id="generationInput" class="text-input" maxlength="1" placeholder="如：若 / 嘉 / 书" autocomplete="off" />
-          </div>
           <div class="adv-item">
             <label for="wuxingSelect" class="field-label">五行筛选</label>
             <select id="wuxingSelect" class="select-input">
@@ -145,6 +180,13 @@
               <span class="switch-track" aria-hidden="true"></span>
               <span class="switch-text">避开高频爆款字（梓、萱、涵、桐、沐、汐等）</span>
             </label>
+            <label class="switch-row">
+              <input type="checkbox" id="avoidTabooHomophoneToggle" checked />
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="switch-text">同时避开父母/避讳字的同音字</span>
+            </label>
+          </div>
+          <div class="adv-item adv-switches">
             <label class="switch-row">
               <input type="checkbox" id="preferToneToggle" />
               <span class="switch-track" aria-hidden="true"></span>
