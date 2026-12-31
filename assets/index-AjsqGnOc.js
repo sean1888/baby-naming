@@ -219,21 +219,20 @@ import{p as Te}from"./vendor-pinyin-C2vDp2iG.js";import{r as kt}from"./vendor-lu
         <div class="source-full-poem">${l.fullLines.map(p=>Ee(p,h)).join("<br>")}</div>
       </details>
     </article>
-  `).join("")}function se(t){let o=(t||"").replace(/[^\u4e00-\u9fa5]/g,"");o.length>2&&n.surname&&o.startsWith(n.surname)&&(o=o.slice(n.surname.length)),o=o.slice(0,2);const a=document.getElementById("customResultContainer");if(!o){z("请输入 1 到 2 个中文汉字进行查出处与评鉴");return}gt(o);const r=_e(o,n.strokeMode),s=G(n.surname,r,J());a.innerHTML=mt(r,s)}function sn(){const t=Object.keys(n.shortlist).length,o=document.getElementById("navShortlistCount"),a=document.getElementById("mobileShortlistCount");o&&(o.textContent=String(t)),a&&(a.textContent=String(t))}function ae(){sn();const t=Object.values(n.shortlist),o=document.getElementById("shortlistGrid"),a=document.getElementById("shortlistEmpty"),r=document.getElementById("shortlistActions");n.compareIds=n.compareIds.filter(m=>!!n.shortlist[m]);const s=document.getElementById("compareBtn");if(s){const m=n.compareIds.length;s.disabled=m<2,s.textContent=m>=2?`并排对比（已选 ${m} 个）`:"并排对比（选 2–4 个）"}if(t.length===0){o.innerHTML="",a.hidden=!1,r.style.display="none",document.getElementById("comparePanel").hidden=!0;return}a.hidden=!0,r.style.display="flex";const e=J();o.innerHTML=t.map(m=>{const h=pe(m.id,m.givenName);if(!h)return"";const l=G(n.surname,h,e),p=n.compareIds.includes(m.id),i=m.vote||"both";return`
+  `).join("")}function se(t){let o=(t||"").replace(/[^\u4e00-\u9fa5]/g,"");o.length>2&&n.surname&&o.startsWith(n.surname)&&(o=o.slice(n.surname.length)),o=o.slice(0,2);const a=document.getElementById("customResultContainer");if(!o){z("请输入 1 到 2 个中文汉字进行查出处与评鉴");return}gt(o);const r=_e(o,n.strokeMode),s=G(n.surname,r,J());a.innerHTML=mt(r,s)}function sn(){const t=Object.keys(n.shortlist).length,o=document.getElementById("navShortlistCount"),a=document.getElementById("mobileShortlistCount");o&&(o.textContent=String(t)),a&&(a.textContent=String(t),a.hidden=t===0)}function ae(){sn();const t=Object.values(n.shortlist),o=document.getElementById("shortlistGrid"),a=document.getElementById("shortlistEmpty"),r=document.getElementById("shortlistActions");n.compareIds=n.compareIds.filter(m=>!!n.shortlist[m]);const s=document.getElementById("compareBtn");if(s){const m=n.compareIds.length;s.disabled=m<2,s.textContent=m>=2?`并排对比（已选 ${m} 个）`:"并排对比（选 2–4 个）"}if(t.length===0){o.innerHTML="",a.hidden=!1,r.style.display="none",document.getElementById("comparePanel").hidden=!0;return}a.hidden=!0,r.style.display="flex";const e=J();o.innerHTML=t.map(m=>{const h=pe(m.id,m.givenName);if(!h)return"";const l=G(n.surname,h,e),p=n.compareIds.includes(m.id),i=m.vote||"both";return`
       <article class="shortlist-card ${p?"is-selected":""}" data-id="${d(m.id)}">
         <div class="shortlist-top">
           <label class="compare-check-label">
             <input type="checkbox" class="compare-checkbox js-compare-check" data-id="${d(m.id)}" ${p?"checked":""} />
-            <div>
+            <div class="shortlist-title-group">
               <div class="full-name-row">
-                <h3 class="full-name" style="font-size: 1.45rem;">${d(l.fullName)}</h3>
+                <h3 class="full-name shortlist-name">${d(l.fullName)}</h3>
                 <span class="card-score-num">${l.overallScore}分</span>
               </div>
-              <p class="pinyin-line">${d(l.allPinyin)} · 三才${d(l.wuge.sancai.key)} · ${l.zhouyi.symbol}${d(l.zhouyi.name)}</p>
             </div>
           </label>
-          <div class="card-controls">
-            <button type="button" class="icon-action-btn js-speak-btn" data-fullname="${d(l.fullName)}" title="朗读试听">
+          <div class="card-controls shortlist-controls">
+            <button type="button" class="icon-action-btn js-speak-btn" data-fullname="${d(l.fullName)}" title="朗读试听" aria-label="朗读 ${d(l.fullName)}">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -243,9 +242,14 @@ import{p as Te}from"./vendor-pinyin-C2vDp2iG.js";import{r as kt}from"./vendor-lu
             <button type="button" class="text-btn js-remove-shortlist" data-id="${d(m.id)}" style="color: var(--ink-muted);">移除</button>
           </div>
         </div>
-        <p style="font-size: var(--text-sm); color: var(--ink-secondary);">${d(h.sourceTitle)} · ${d(h.interpretation)}</p>
+        <div class="shortlist-meta-chips">
+          <span class="meta-chip">${d(l.allPinyin)}</span>
+          <span class="meta-chip">三才${d(l.wuge.sancai.key)}</span>
+          <span class="meta-chip">${l.zhouyi.symbol} ${d(l.zhouyi.name)}</span>
+        </div>
+        <p class="shortlist-desc">${d(h.sourceTitle)} · ${d(h.interpretation)}</p>
         <div class="vote-row">
-          <span style="font-size: var(--text-sm); color: var(--ink-muted);">谁的心动：</span>
+          <span class="vote-label">谁的心动：</span>
           <div class="vote-segmented" role="group" aria-label="父母投票标记">
             <button type="button" class="vote-btn js-vote-btn ${i==="dad"?"is-active":""}" data-id="${d(m.id)}" data-vote="dad">爸爸心动</button>
             <button type="button" class="vote-btn js-vote-btn ${i==="mom"?"is-active":""}" data-id="${d(m.id)}" data-vote="mom">妈妈心动</button>

@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#F7F4EE" />
   <title>初见 · 女宝宝典籍起名书签</title>
   <meta name="description" content="现代东方新中式女宝宝起名与姓名评鉴：真实《诗经》《楚辞》《唐诗》《宋词》970篇典籍、14,631字康熙字典、真节气四柱八字、三才五格、周易本变卦与宣纸书签海报。" />
-  <script type="module" crossorigin src="./assets/index-CfBD9Auq.js"></script>
+  <script type="module" crossorigin src="./assets/index-AjsqGnOc.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-pinyin-C2vDp2iG.js">
   <link rel="modulepreload" crossorigin href="./assets/vendor-lunar-B2qY_kRP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-NirkgcPr.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Cvk9qvxL.css">
 </head>
 <body>
   <!-- 顶部单行极简导航 -->
@@ -229,6 +229,7 @@
           <h3>候选名字横向对比</h3>
           <button type="button" class="text-btn" id="closeCompareBtn">收起对比</button>
         </div>
+        <p class="compare-scroll-hint">← 左右滑动对比多个名字，首列维度已固定 →</p>
         <div class="compare-table-wrap" id="compareTableWrap"></div>
       </div>
 
@@ -247,7 +248,9 @@
     <button type="button" class="tabbar-item is-active" data-view="explore"><span>寻名</span></button>
     <button type="button" class="tabbar-item" data-view="poetry"><span>翻古籍</span></button>
     <button type="button" class="tabbar-item" data-view="custom"><span>查出处</span></button>
-    <button type="button" class="tabbar-item" data-view="shortlist"><span>清单(<b id="mobileShortlistCount">0</b>)</span></button>
+    <button type="button" class="tabbar-item" data-view="shortlist">
+      <span class="tabbar-badge-wrap">心动清单<em class="tabbar-badge" id="mobileShortlistCount" hidden>0</em></span>
+    </button>
   </nav>
 
   <!-- ==================== 侧边高级定制与真节气命盘抽屉 ==================== -->
@@ -394,10 +397,9 @@
           <div class="quick-surnames" id="quickSurnames"></div>
         </div>
       </div>
-
-      <div class="settings-footer-bar">
-        <button type="button" class="seal-cta-btn" id="applySettingsBtn" style="width: 100%;">应用设定并查看名字</button>
-      </div>
+    </div>
+    <div class="settings-footer-bar">
+      <button type="button" class="seal-cta-btn" id="applySettingsBtn" style="width: 100%;">应用设定并查看名字</button>
     </div>
   </aside>
 
