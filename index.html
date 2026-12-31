@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#F7F4EE" />
   <title>初见 · 女宝宝典籍起名书签</title>
   <meta name="description" content="现代东方新中式女宝宝起名与姓名评鉴：真实《诗经》《楚辞》《唐诗》《宋词》970篇典籍、14,631字康熙字典、真节气四柱八字、三才五格、周易本变卦与宣纸书签海报。" />
-  <script type="module" crossorigin src="./assets/index-D-8scuWU.js"></script>
+  <script type="module" crossorigin src="./assets/index-gs48CeoX.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-pinyin-C2vDp2iG.js">
   <link rel="modulepreload" crossorigin href="./assets/vendor-lunar-B2qY_kRP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CIMRkALT.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-oT3Y6dTO.css">
 </head>
 <body>
   <!-- 顶部单行极简导航 -->
@@ -251,6 +251,68 @@
         <button type="button" class="seal-cta-btn" id="goExploreFromShortlist">去寻好名字</button>
       </div>
     </section>
+
+    <!-- ==================== 视图五：独立「家族投票模式」页面 (#v=<pollId>) ==================== -->
+    <section class="view-section vote-page" id="view-vote" aria-labelledby="votePageHeading" hidden>
+      <div class="vote-hero">
+        <h1 id="votePageHeading">杜家女宝宝起名投票</h1>
+        <p class="vote-sub" id="votePageSub">请选出你最喜欢的名字（每人最多可选 3 个）</p>
+        <div class="vote-status-bar">
+          <span id="voteParticipantStat">正在读取最新投票…</span>
+          <button type="button" class="text-btn" id="refreshVoteBtn">刷新最新票数</button>
+        </div>
+      </div>
+
+      <!-- 实时票数排行榜（有人投票或提交后展示） -->
+      <div class="vote-board" id="voteLeaderboardPanel" hidden>
+        <div class="vote-board-head">
+          <h2>实时投票结果榜</h2>
+          <button type="button" class="text-btn" id="copyVoteLinkBtn">复制投票链接</button>
+        </div>
+        <div class="vote-ranking-list" id="voteRankingList"></div>
+        <div class="vote-messages-block" id="voteMessagesBlock" hidden>
+          <h3>家人寄语</h3>
+          <div class="vote-messages-list" id="voteMessagesList"></div>
+        </div>
+      </div>
+
+      <!-- 第一步：一键选身份 -->
+      <div class="vote-role-card" id="voteRoleCard">
+        <h2 class="vote-step-title">你是宝宝的谁？</h2>
+        <div class="vote-role-grid" id="voteRoleGrid" role="radiogroup" aria-label="选择投票人称呼">
+          <button type="button" class="vote-role-pill" data-role="爸爸">爸爸</button>
+          <button type="button" class="vote-role-pill" data-role="妈妈">妈妈</button>
+          <button type="button" class="vote-role-pill" data-role="爷爷">爷爷</button>
+          <button type="button" class="vote-role-pill" data-role="奶奶">奶奶</button>
+          <button type="button" class="vote-role-pill" data-role="外公">外公</button>
+          <button type="button" class="vote-role-pill" data-role="外婆">外婆</button>
+          <button type="button" class="vote-role-pill" data-role="姑姑">姑姑</button>
+          <button type="button" class="vote-role-pill" data-role="叔叔">叔叔</button>
+          <button type="button" class="vote-role-pill" data-role="__custom__">其他亲友</button>
+        </div>
+        <div class="vote-custom-role-row" id="voteCustomRoleRow" hidden>
+          <input type="text" id="voteCustomRoleInput" class="text-input" maxlength="10" placeholder="请输入你的称呼（如：舅舅、姨妈、表姐）" autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- 第二步：专注投票的候选卡片 -->
+      <div class="vote-candidates-head">
+        <h2 class="vote-step-title">候选名字（已选 <span id="votePickCount" style="color: var(--accent-seal);">0</span> / 3）</h2>
+      </div>
+      <div class="vote-candidates-grid" id="voteCandidatesGrid"></div>
+
+      <!-- 第三步：留寄语并提交 -->
+      <div class="vote-submit-card" id="voteSubmitCard">
+        <label for="voteMessageInput" class="field-label">给宝宝或爸妈留一句话（选填）</label>
+        <input type="text" id="voteMessageInput" class="text-input" maxlength="80" placeholder="如：这个名字好听又大气，读起来顺口！" autocomplete="off" />
+        <button type="button" class="seal-cta-btn vote-submit-btn" id="submitVoteBtn">提交我的投票</button>
+      </div>
+
+      <!-- 底部轻入口：切回完整起名工具 -->
+      <div class="vote-footer-exit">
+        <button type="button" class="text-btn" id="exitVoteModeBtn">我也想帮宝宝起几个新名字 →</button>
+      </div>
+    </section>
   </main>
 
   <!-- 移动端底部快捷导航 -->
@@ -490,6 +552,25 @@
           <tr><th>星座契合（8%）</th><td>按出生公历月日匹配星座四象（火/土/风/水）与名字风格意象契合度。</td></tr>
         </tbody>
       </table>
+    </div>
+  </div>
+
+  <!-- ==================== 家族投票创建成功弹窗 ==================== -->
+  <div class="drawer-backdrop" id="pollCreatedBackdrop" hidden></div>
+  <div class="poster-modal rule-modal" id="pollCreatedModal" role="dialog" aria-modal="true" aria-labelledby="pollCreatedTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="pollCreatedTitle">家族投票链接已生成</h2>
+      <button type="button" class="icon-close-btn" id="closePollCreatedBtn" aria-label="关闭弹窗">✕</button>
+    </div>
+    <div class="drawer-body" style="padding: 20px 22px;">
+      <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 12px;">
+        链接已自动复制，直接发到家族微信群，家人点开即可一键选身份投票（每人最多选 3 个），票数实时同步！
+      </p>
+      <input type="text" id="pollCreatedUrlInput" class="text-input" readonly style="margin-bottom: 14px; font-weight: 600;" />
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button type="button" class="ghost-btn" id="copyCreatedPollBtn">再次复制链接</button>
+        <button type="button" class="seal-cta-btn" id="previewCreatedPollBtn">预览投票页 →</button>
+      </div>
     </div>
   </div>
 
