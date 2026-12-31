@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F7F6F2" />
-  <title>初见 · 典籍起名评鉴系统</title>
-  <meta name="description" content="专业中文女宝宝起名与姓名评鉴系统：集成真节气四柱八字、14,631 字康熙笔画五行字库、三才五格、周易本变卦及 970 篇完整《诗经》《楚辞》《唐诗》《宋词》典籍检索。" />
-  <script type="module" crossorigin src="./assets/index-DHXiP3A7.js"></script>
+  <meta name="theme-color" content="#F7F4EE" />
+  <title>初见 · 女宝宝典籍起名书签</title>
+  <meta name="description" content="现代东方新中式女宝宝起名与姓名评鉴：真实《诗经》《楚辞》《唐诗》《宋词》970篇典籍、14,631字康熙字典、真节气四柱八字、三才五格、周易本变卦与宣纸书签海报。" />
+  <script type="module" crossorigin src="./assets/index-Iq1IErd_.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-pinyin-C2vDp2iG.js">
   <link rel="modulepreload" crossorigin href="./assets/vendor-lunar-B2qY_kRP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Bop9HrVh.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-OdJ4jXU7.css">
 </head>
 <body>
-  <!-- 顶部单行导航 -->
+  <!-- 顶部单行极简导航 -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a href="#explore" class="brand" id="brandLink" aria-label="初见 · 典籍起名评鉴系统">
+      <a href="#explore" class="brand" id="brandLink" aria-label="初见 · 女宝宝典籍起名">
         <span class="brand-seal" aria-hidden="true">初</span>
-        <span class="brand-title">初见起名评鉴</span>
+        <span class="brand-title">初见</span>
       </a>
       <nav class="main-nav" aria-label="主导航">
-        <button type="button" class="nav-link is-active" data-view="explore">名家精选</button>
-        <button type="button" class="nav-link" data-view="poetry">典籍取名</button>
-        <button type="button" class="nav-link" data-view="custom">查出处 / 试评</button>
+        <button type="button" class="nav-link is-active" data-view="explore">寻名</button>
+        <button type="button" class="nav-link" data-view="poetry">翻古籍</button>
+        <button type="button" class="nav-link" data-view="custom">查出处 / 测名</button>
         <button type="button" class="nav-link" data-view="shortlist">
           心动清单<span class="nav-count" id="navShortlistCount">0</span>
         </button>
@@ -33,199 +33,68 @@
   <!-- 分享导入提示条 -->
   <div class="share-banner" id="shareBanner" hidden>
     <div class="share-banner-inner">
-      <p id="shareBannerText">已载入家人分享的选名配置与心动清单。</p>
+      <p id="shareBannerText">已载入家人分享的候选名单，你可以继续投票、写寄语或发回微信群。</p>
       <button type="button" class="text-btn" id="dismissShareBanner">知道了</button>
     </div>
   </div>
 
   <main class="page-main">
-    <!-- ==================== 全局基础设定台（姓氏、生辰八字、笔画口径） ==================== -->
-    <section class="global-studio" aria-label="生辰与家庭基础设定">
-      <div class="studio-headline-row">
-        <div>
-          <h1 id="exploreHeading">女宝宝典籍起名与姓名评鉴</h1>
-          <p class="studio-desc" id="engineStatsLine">正在载入 14,631 字康熙全量字库与 970 篇《诗经》《楚辞》《唐诗》《宋词》典籍…</p>
-        </div>
-        <div class="stroke-mode-wrap">
-          <span class="field-label" style="margin-bottom: 4px;">五格与起卦笔画口径</span>
-          <div class="segmented" id="strokeModeSegmented" role="tablist" aria-label="笔画口径切换">
-            <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-mode="kangxi">康熙标准</button>
-            <button type="button" class="seg-item" role="tab" aria-selected="false" data-mode="simplified">现代简体</button>
-          </div>
-        </div>
+    <!-- ==================== 极简大留白首屏入口（只做一件事：输姓氏 + 选气质，一步出书签） ==================== -->
+    <section class="editorial-hero" id="editorialHero" aria-label="快速寻名入口">
+      <div class="hero-copy">
+        <h1 id="exploreHeading">愿她人如其名，清雅一生</h1>
+        <p class="hero-sub" id="engineStatsLine">甄选自 970 篇《诗经》《楚辞》《唐诗》《宋词》与 14,631 字康熙吉字库，免费免登录、真实典籍可查。</p>
       </div>
 
-      <div class="profile-grid">
-        <div class="profile-cell">
-          <label for="surnameInput" class="field-label">宝宝姓氏</label>
-          <div class="surname-input-wrap">
-            <input type="text" id="surnameInput" class="surname-input" maxlength="2" value="杜" placeholder="输入姓" autocomplete="off" />
-            <span class="surname-meta" id="surnameMeta">dù · 去声 · 康熙7画</span>
-          </div>
+      <!-- 单行极简核心交互条 -->
+      <div class="hero-bar">
+        <div class="hero-surname-group">
+          <label for="surnameInput" class="sr-only">宝宝姓氏</label>
+          <span class="hero-bar-label">姓氏</span>
+          <input type="text" id="surnameInput" class="hero-surname-input" maxlength="2" value="杜" placeholder="杜" autocomplete="off" />
+          <span class="hero-surname-py" id="surnameMeta">dù · 康熙7画</span>
         </div>
 
-        <div class="profile-cell">
-          <span class="field-label">名字字数（不含姓）</span>
-          <div class="segmented" id="nameLengthSegmented" role="tablist" aria-label="名字字数选择">
-            <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-len="all">全部(1/2字)</button>
-            <button type="button" class="seg-item" role="tab" aria-selected="false" data-len="2">2个字</button>
-            <button type="button" class="seg-item" role="tab" aria-selected="false" data-len="1">1个字</button>
-          </div>
+        <div class="hero-divider" aria-hidden="true"></div>
+
+        <div class="hero-style-group" id="styleSegmented" role="tablist" aria-label="命名气质">
+          <button type="button" class="style-tab is-active" role="tab" aria-selected="true" data-style="all">全部气质</button>
+          <button type="button" class="style-tab" role="tab" aria-selected="false" data-style="poetry">诗词典故</button>
+          <button type="button" class="style-tab" role="tab" aria-selected="false" data-style="minimal">简约大气</button>
+          <button type="button" class="style-tab" role="tab" aria-selected="false" data-style="graceful">温婉雅致</button>
+          <button type="button" class="style-tab" role="tab" aria-selected="false" data-style="fresh">灵动清新</button>
         </div>
 
-        <div class="profile-cell">
-          <label for="birthDateInput" class="field-label">出生公历日期（八字/星座）</label>
-          <input type="date" id="birthDateInput" class="text-input" value="2026-12-31" />
-        </div>
-
-        <div class="profile-cell">
-          <label for="shichenSelect" class="field-label">出生时辰（补全时柱）</label>
-          <select id="shichenSelect" class="select-input">
-            <option value="-1">暂不确定时辰</option>
-            <option value="0">子时 (23:00-01:00)</option>
-            <option value="1">丑时 (01:00-03:00)</option>
-            <option value="2">寅时 (03:00-05:00)</option>
-            <option value="3">卯时 (05:00-07:00)</option>
-            <option value="4">辰时 (07:00-09:00)</option>
-            <option value="5">巳时 (09:00-11:00)</option>
-            <option value="6">午时 (11:00-13:00)</option>
-            <option value="7">未时 (13:00-15:00)</option>
-            <option value="8">申时 (15:00-17:00)</option>
-            <option value="9">酉时 (17:00-19:00)</option>
-            <option value="10">戌时 (19:00-21:00)</option>
-            <option value="11">亥时 (21:00-23:00)</option>
-          </select>
-        </div>
+        <button type="button" class="seal-cta-btn" id="shuffleBtn">换一批名字</button>
       </div>
 
-      <!-- 家族排辈 + 父母姓名/忌讳字屏蔽 -->
-      <div class="family-rules-grid">
-        <div class="rule-cell">
-          <label for="tabooInput" class="field-label">父母名字 / 避讳字（支持空格、,、/、顿号分隔，写入即严格避用）</label>
-          <input type="text" id="tabooInput" class="text-input" placeholder="例如：明华, 晓敏 / 建国 芳" autocomplete="off" />
-          <p class="rule-hint" id="tabooFeedback">未设置避讳字；填写父母或长辈名后，包含其中任一字的名字将不会出现。</p>
-        </div>
-
-        <div class="rule-cell">
-          <label for="generationInput" class="field-label">家族字辈排辈（选填，例如这一辈带「佳」）</label>
-          <div class="gen-inline-row">
-            <input type="text" id="generationInput" class="text-input gen-char-input" maxlength="1" placeholder="如：佳" autocomplete="off" />
-            <select id="generationPosSelect" class="select-input" aria-label="字辈位置">
-              <option value="any">位置不限（佳X / X佳）</option>
-              <option value="first">固定中间字（姓+佳+X）</option>
-              <option value="second">固定末尾字（姓+X+佳）</option>
-            </select>
-          </div>
-          <p class="rule-hint" id="genFeedback">填入字辈字后，系统会自动从康熙全量字库与古诗词中为你实时配名。</p>
+      <!-- 轻盈条件摘要条 + 高级定制与四柱命盘抽屉入口（告别首屏表单压迫感） -->
+      <div class="capsule-summary-bar">
+        <div class="capsule-text" id="capsuleSummaryText">丙午马年 · 摩羯座 · 康熙标准 · 单双字全部 · 已避网红字 · 生成 24 个</div>
+        <div class="capsule-actions">
+          <button type="button" class="capsule-trigger" id="openSettingsDrawerBtn" aria-expanded="false" aria-controls="settingsDrawer">
+            生辰八字 / 字辈 / 避讳 / 数量设置
+            <span class="active-filter-dot" id="activeFilterDot" hidden></span>
+          </button>
         </div>
       </div>
-
-      <!-- 取名偏好标签（支持多选 + 自定义填写标签） -->
-      <div class="pref-tags-block">
-        <div class="pref-tags-head">
-          <span class="field-label" style="margin-bottom: 0;">取名偏好标签（可多选，也支持自定义输入）</span>
-          <button type="button" class="text-btn" id="clearPrefTagsBtn" hidden>清空已选偏好</button>
-        </div>
-        <div class="pref-tags-wrap" id="prefTagsWrap" role="group" aria-label="取名偏好标签"></div>
-        <div class="custom-tag-row">
-          <input type="text" id="customTagInput" class="text-input custom-tag-input" maxlength="10" placeholder="输入自定义偏好关键词（如：向阳、清冷、星辰、健康）回车添加…" autocomplete="off" />
-          <button type="button" class="ghost-btn" id="addCustomTagBtn">添加偏好标签</button>
-        </div>
-      </div>
-
-      <!-- 实时真节气四柱八字摘要条 + 可展开专业命盘 -->
-      <div class="bazi-strip">
-        <div class="bazi-strip-summary" id="baziSummaryText">正在演算真节气四柱八字…</div>
-        <button type="button" class="text-btn" id="toggleBaziPanelBtn" aria-expanded="false" aria-controls="baziDetailPanel">展开四柱命盘</button>
-      </div>
-
-      <div class="bazi-detail-panel" id="baziDetailPanel" hidden></div>
     </section>
 
-    <!-- ==================== 视图一：名家精选 ==================== -->
-    <section class="view-section is-active" id="view-explore" aria-label="名家精选">
-      <div class="filter-bar">
-        <div class="segmented" id="styleSegmented" role="tablist" aria-label="命名风格">
-          <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-style="all">全部风格</button>
-          <button type="button" class="seg-item" role="tab" aria-selected="false" data-style="poetry">诗词典故</button>
-          <button type="button" class="seg-item" role="tab" aria-selected="false" data-style="minimal">简约大气</button>
-          <button type="button" class="seg-item" role="tab" aria-selected="false" data-style="graceful">温婉雅致</button>
-          <button type="button" class="seg-item" role="tab" aria-selected="false" data-style="fresh">灵动清新</button>
-        </div>
-
-        <div class="filter-right">
-          <div class="count-control" aria-label="生成名字数量设置">
-            <label for="generateCountInput" class="count-label">生成数量</label>
-            <input
-              type="number"
-              id="generateCountInput"
-              class="count-input"
-              min="1"
-              value="24"
-              inputmode="numeric"
-            />
-            <span class="count-unit">个</span>
-            <button type="button" class="count-max-btn" id="fillMaxCountBtn" title="填入当前最大排列组合总数">最大</button>
-          </div>
-          <button type="button" class="ghost-btn" id="toggleAdvancedBtn" aria-expanded="false" aria-controls="advancedPanel">
-            五行 / 同音 / 爆款设置<span class="active-filter-dot" id="activeFilterDot" hidden></span>
-          </button>
-          <button type="button" class="primary-btn" id="shuffleBtn">生成 24 个名字</button>
-        </div>
-      </div>
-
-      <div class="advanced-panel" id="advancedPanel" hidden>
-        <div class="advanced-grid">
-          <div class="adv-item">
-            <label for="wuxingSelect" class="field-label">五行筛选</label>
-            <select id="wuxingSelect" class="select-input">
-              <option value="all">不限五行</option>
-              <option value="金">名含「金」</option>
-              <option value="木">名含「木」</option>
-              <option value="水">名含「水」</option>
-              <option value="火">名含「火」</option>
-              <option value="土">名含「土」</option>
-            </select>
-          </div>
-          <div class="adv-item adv-switches">
-            <label class="switch-row">
-              <input type="checkbox" id="avoidPopularToggle" checked />
-              <span class="switch-track" aria-hidden="true"></span>
-              <span class="switch-text">避开高频爆款字（梓、萱、涵、桐、沐、汐等）</span>
-            </label>
-            <label class="switch-row">
-              <input type="checkbox" id="avoidTabooHomophoneToggle" checked />
-              <span class="switch-track" aria-hidden="true"></span>
-              <span class="switch-text">同时避开父母/避讳字的同音字</span>
-            </label>
-          </div>
-          <div class="adv-item adv-switches">
-            <label class="switch-row">
-              <input type="checkbox" id="preferToneToggle" />
-              <span class="switch-track" aria-hidden="true"></span>
-              <span class="switch-text">优先展示平仄起伏最佳组合</span>
-            </label>
-          </div>
-        </div>
-        <div class="quick-surname-row">
-          <span class="quick-label">快速切换常见姓氏：</span>
-          <div class="quick-surnames" id="quickSurnames"></div>
-        </div>
-      </div>
-
+    <!-- ==================== 视图一：寻名画廊（实体宣纸书签卡片） ==================== -->
+    <section class="view-section is-active" id="view-explore" aria-label="候选名字书签">
       <div class="results-bar">
-        <p class="results-summary" id="resultsSummary">正在加载名字库…</p>
+        <p class="results-summary" id="resultsSummary">正在铺展宣纸书签…</p>
         <div class="results-tools">
           <label class="search-inline">
-            <span class="sr-only">按字或寓意搜索</span>
-            <input type="search" id="keywordInput" class="search-input" placeholder="搜单字、诗句或寓意…" />
+            <span class="sr-only">按单字或诗句检索</span>
+            <input type="search" id="keywordInput" class="search-input" placeholder="在当前结果中搜字或诗句…" />
           </label>
         </div>
       </div>
 
       <div class="names-grid" id="namesGrid" aria-live="polite"></div>
 
-      <!-- 大批量分页导航栏（支持数千/数十万组合零卡顿翻页与导出） -->
+      <!-- 无上限大批量丝滑分页栏 -->
       <div class="pagination-bar" id="explorePagination" hidden>
         <div class="pagination-info" id="explorePageInfo">第 1 / 1 页</div>
         <div class="pagination-controls">
@@ -241,60 +110,53 @@
       </div>
 
       <div class="empty-state" id="exploreEmpty" hidden>
-        <h2>当前筛选条件下暂无匹配方案</h2>
-        <p>可放宽筛选条件，或前往「典籍取名」从 970 篇古诗文实时抽取，或在「自由试评」直接评测任意 1–2 字组合。</p>
+        <h2>当前约束条件下暂无匹配名字</h2>
+        <p>可点上方「生辰八字 / 字辈 / 避讳 / 数量设置」放宽条件，或前往「查出处 / 测名」直接评鉴自己想到的组合。</p>
         <div class="empty-actions">
-          <button type="button" class="primary-btn" id="resetFiltersBtn">重置筛选</button>
-          <button type="button" class="ghost-btn" id="goCustomFromEmptyBtn">去自由试评</button>
+          <button type="button" class="seal-cta-btn" id="resetFiltersBtn">恢复默认条件</button>
+          <button type="button" class="ghost-btn" id="goCustomFromEmptyBtn">去查出处 / 测名</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 视图二：典籍取名（970 篇完整诗经/楚辞/唐诗/宋词实时生成） ==================== -->
+    <!-- ==================== 视图二：翻古籍（970 篇完整诗经/楚辞/唐诗/宋词） ==================== -->
     <section class="view-section" id="view-poetry" aria-labelledby="poetryHeading" hidden>
       <div class="section-intro">
-        <h2 id="poetryHeading">古籍原文实时取名</h2>
-        <p>直连开源中华古诗词数据库（完整《诗经》305 篇、《楚辞》65 篇、《唐诗三百首》、《宋词三百首》），自动结合当前八字喜用五行、康熙笔画与长辈避讳字实时采撷，每条均附原典出处。</p>
+        <h2 id="poetryHeading">翻古籍 · 诗文采撷</h2>
+        <p>直连完整《诗经》305 篇、《楚辞》65 篇、《唐诗三百首》与《宋词三百首》，按当前八字喜用五行、家族字辈与父母避讳字实时采撷，每张书签均附真实原诗。</p>
       </div>
 
       <div class="filter-bar">
         <div class="segmented" id="bookSegmented" role="tablist" aria-label="典籍范围">
           <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-book="-1">全部典籍</button>
-          <button type="button" class="seg-item" role="tab" aria-selected="false" data-book="0">《诗经》305篇</button>
-          <button type="button" class="seg-item" role="tab" aria-selected="false" data-book="1">《楚辞》65篇</button>
-          <button type="button" class="seg-item" role="tab" aria-selected="false" data-book="2">《唐诗三百首》</button>
-          <button type="button" class="seg-item" role="tab" aria-selected="false" data-book="3">《宋词三百首》</button>
+          <button type="button" class="seg-item" role="tab" aria-selected="false" data-book="0">《诗经》</button>
+          <button type="button" class="seg-item" role="tab" aria-selected="false" data-book="1">《楚辞》</button>
+          <button type="button" class="seg-item" role="tab" aria-selected="false" data-book="2">《唐诗》</button>
+          <button type="button" class="seg-item" role="tab" aria-selected="false" data-book="3">《宋词》</button>
         </div>
         <div class="filter-right">
-          <div class="count-control" aria-label="典籍生成数量设置">
-            <label for="poetryCountInput" class="count-label">生成数量</label>
-            <input
-              type="number"
-              id="poetryCountInput"
-              class="count-input"
-              min="1"
-              value="24"
-              inputmode="numeric"
-            />
+          <div class="count-control" aria-label="典籍生成数量">
+            <label for="poetryCountInput" class="count-label">数量</label>
+            <input type="number" id="poetryCountInput" class="count-input" min="1" value="24" inputmode="numeric" />
             <span class="count-unit">个</span>
           </div>
           <label class="switch-row">
             <input type="checkbox" id="poetryMatchBaziToggle" checked />
             <span class="switch-track" aria-hidden="true"></span>
-            <span class="switch-text">优先补益八字喜用五行</span>
+            <span class="switch-text">补益八字喜用</span>
           </label>
-          <button type="button" class="primary-btn" id="regenPoetryBtn">生成 24 个典籍名</button>
+          <button type="button" class="seal-cta-btn" id="regenPoetryBtn">再翻一批</button>
         </div>
       </div>
 
-      <div class="names-grid" id="poetryGrid" style="margin-top: 18px;"></div>
+      <div class="names-grid" id="poetryGrid" style="margin-top: 22px;"></div>
     </section>
 
-    <!-- ==================== 视图三：按字查出处 & 自起名评鉴 ==================== -->
+    <!-- ==================== 视图三：查出处 / 测名 ==================== -->
     <section class="view-section" id="view-custom" aria-labelledby="customHeading" hidden>
       <div class="section-intro">
-        <h2 id="customHeading">按字查出处 &amp; 自起名评鉴</h2>
-        <p>输入自己想到的 1–2 个名字用字（或完整姓名），既能一键评估这个名字起得好不好（米字格、八字五行、三才五格、周易本变卦、重名与避讳），也能实时检索 970 篇《诗经》《楚辞》《唐诗》《宋词》中的所有真实出处与原诗。</p>
+        <h2 id="customHeading">按字查出处 &amp; 自起名测分</h2>
+        <p>输入自己起好的 1–2 个字（或直接输完整姓名），即时查遍 970 篇古诗文真实出处并展开全诗，同时生成完整的米字格、田字格书写手感、八字五行、三才五格与周易本变卦评鉴报告。</p>
       </div>
 
       <div class="custom-lab">
@@ -304,10 +166,10 @@
             <div class="custom-surname-display" id="customSurnameDisplay">杜</div>
           </div>
           <div class="custom-input-box">
-            <label for="customNameInput" class="field-label">输入自己起的名字或单字（1–2 个字，也可直接输全名）</label>
-            <input type="text" id="customNameInput" class="custom-name-input" maxlength="4" placeholder="例如：依雯、佳宁、知微、清" autocomplete="off" />
+            <label for="customNameInput" class="field-label">输入想查的名字或单字（1–2 字或全名）</label>
+            <input type="text" id="customNameInput" class="custom-name-input" maxlength="4" placeholder="例如：依雯、佳宁、知微、清晏" autocomplete="off" />
           </div>
-          <button type="button" class="primary-btn custom-eval-btn" id="runCustomEvalBtn">查出处并评鉴</button>
+          <button type="button" class="seal-cta-btn custom-eval-btn" id="runCustomEvalBtn">查出处并评鉴</button>
         </div>
 
         <div class="custom-examples">
@@ -320,7 +182,6 @@
         </div>
       </div>
 
-      <!-- 按字查古籍出处结果区 -->
       <div class="source-lookup-panel" id="sourceLookupPanel" hidden>
         <div class="source-lookup-head">
           <div>
@@ -328,7 +189,7 @@
             <p class="rule-hint" id="sourceLookupStats" style="margin-top: 2px;"></p>
           </div>
           <div class="segmented" id="sourceBookSegmented" role="tablist" aria-label="出处典籍筛选">
-            <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-srcbook="-1">全部典籍</button>
+            <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-srcbook="-1">全部</button>
             <button type="button" class="seg-item" role="tab" aria-selected="false" data-srcbook="0">《诗经》</button>
             <button type="button" class="seg-item" role="tab" aria-selected="false" data-srcbook="1">《楚辞》</button>
             <button type="button" class="seg-item" role="tab" aria-selected="false" data-srcbook="2">《唐诗》</button>
@@ -338,27 +199,26 @@
         <div class="source-results-list" id="sourceResultsList"></div>
       </div>
 
-      <!-- 自起名六维好坏完整评鉴报告 -->
       <div id="customResultContainer" class="custom-result-container"></div>
     </section>
 
-    <!-- ==================== 视图四：心动清单 ==================== -->
+    <!-- ==================== 视图四：心动清单 & 家族投票 ==================== -->
     <section class="view-section" id="view-shortlist" aria-labelledby="shortlistHeading" hidden>
       <div class="shortlist-header">
         <div class="section-intro">
           <h2 id="shortlistHeading">共同心动清单</h2>
-          <p>爸爸和妈妈可分别标记心动、记录长辈意见，勾选 2–4 个候选展开并排对比，或生成链接直接发到微信群继续商议。</p>
+          <p>爸爸妈妈各自标记心动、记下长辈看法，可勾选 2–4 个名字并排对比，或一键生成协同投票链接发到家族微信群。</p>
         </div>
         <div class="shortlist-actions" id="shortlistActions">
           <button type="button" class="ghost-btn" id="compareBtn" disabled>并排对比（选 2–4 个）</button>
-          <button type="button" class="ghost-btn" id="copyTextBtn">复制微信文字清单</button>
-          <button type="button" class="primary-btn" id="shareLinkBtn">生成微信协同链接</button>
+          <button type="button" class="ghost-btn" id="copyTextBtn">复制微信清单</button>
+          <button type="button" class="seal-cta-btn" id="shareLinkBtn">生成家族投票链接</button>
         </div>
       </div>
 
       <div class="compare-panel" id="comparePanel" hidden>
         <div class="compare-panel-head">
-          <h3>候选名字专业横向对比</h3>
+          <h3>候选名字横向对比</h3>
           <button type="button" class="text-btn" id="closeCompareBtn">收起对比</button>
         </div>
         <div class="compare-table-wrap" id="compareTableWrap"></div>
@@ -368,21 +228,172 @@
 
       <div class="empty-state" id="shortlistEmpty" hidden>
         <h2>心动清单还是空的</h2>
-        <p>在「名家精选」「典籍取名」或「自由试评」中点击名字右上角的朱砂「选」字印章，即可加入此处与家人共同评估。</p>
-        <button type="button" class="primary-btn" id="goExploreFromShortlist">浏览精选方案</button>
+        <p>在宣纸书签卡片右下角盖下朱砂「选」字印章，即可收进此处与家人一起投票商议。</p>
+        <button type="button" class="seal-cta-btn" id="goExploreFromShortlist">去寻好名字</button>
       </div>
     </section>
   </main>
 
   <!-- 移动端底部快捷导航 -->
   <nav class="mobile-tabbar" aria-label="移动端导航">
-    <button type="button" class="tabbar-item is-active" data-view="explore"><span>精选</span></button>
-    <button type="button" class="tabbar-item" data-view="poetry"><span>典籍</span></button>
+    <button type="button" class="tabbar-item is-active" data-view="explore"><span>寻名</span></button>
+    <button type="button" class="tabbar-item" data-view="poetry"><span>翻古籍</span></button>
     <button type="button" class="tabbar-item" data-view="custom"><span>查出处</span></button>
     <button type="button" class="tabbar-item" data-view="shortlist"><span>清单(<b id="mobileShortlistCount">0</b>)</span></button>
   </nav>
 
-  <!-- 专业评鉴报告抽屉 -->
+  <!-- ==================== 侧边高级定制与真节气命盘抽屉 ==================== -->
+  <div class="drawer-backdrop" id="settingsBackdrop" hidden></div>
+  <aside class="detail-drawer settings-drawer" id="settingsDrawer" role="dialog" aria-modal="true" aria-labelledby="settingsDrawerTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="settingsDrawerTitle">高级定制与真节气四柱命盘</h2>
+      <button type="button" class="icon-close-btn" id="closeSettingsDrawerBtn" aria-label="关闭设置">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="settings-section">
+        <h3 class="settings-section-title">生辰八字与真节气排盘</h3>
+        <div class="settings-two-col">
+          <div>
+            <label for="birthDateInput" class="field-label">出生公历日期</label>
+            <input type="date" id="birthDateInput" class="text-input" value="2026-12-31" />
+          </div>
+          <div>
+            <label for="shichenSelect" class="field-label">出生时辰（选填）</label>
+            <select id="shichenSelect" class="select-input">
+              <option value="-1">暂不确定时辰</option>
+              <option value="0">子时 (23:00-01:00)</option>
+              <option value="1">丑时 (01:00-03:00)</option>
+              <option value="2">寅时 (03:00-05:00)</option>
+              <option value="3">卯时 (05:00-07:00)</option>
+              <option value="4">辰时 (07:00-09:00)</option>
+              <option value="5">巳时 (09:00-11:00)</option>
+              <option value="6">午时 (11:00-13:00)</option>
+              <option value="7">未时 (13:00-15:00)</option>
+              <option value="8">申时 (15:00-17:00)</option>
+              <option value="9">酉时 (17:00-19:00)</option>
+              <option value="10">戌时 (19:00-21:00)</option>
+              <option value="11">亥时 (21:00-23:00)</option>
+            </select>
+          </div>
+        </div>
+        <div class="bazi-strip" style="margin-top: 12px;">
+          <div class="bazi-strip-summary" id="baziSummaryText">正在演算真节气四柱…</div>
+          <button type="button" class="text-btn" id="toggleBaziPanelBtn" aria-expanded="false" aria-controls="baziDetailPanel">展开四柱表</button>
+        </div>
+        <div class="bazi-detail-panel" id="baziDetailPanel" hidden></div>
+      </div>
+
+      <div class="settings-section">
+        <h3 class="settings-section-title">字数、数量与笔画口径</h3>
+        <div class="settings-two-col">
+          <div>
+            <span class="field-label">名字字数（不含姓）</span>
+            <div class="segmented" id="nameLengthSegmented" role="tablist" aria-label="名字字数">
+              <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-len="all">全部</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-len="2">2个字</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-len="1">1个字</button>
+            </div>
+          </div>
+          <div>
+            <span class="field-label">五格与起卦笔画口径</span>
+            <div class="segmented" id="strokeModeSegmented" role="tablist" aria-label="笔画口径">
+              <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-mode="kangxi">康熙标准</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-mode="simplified">现代简体</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-two-col" style="margin-top: 14px;">
+          <div>
+            <label for="generateCountInput" class="field-label">生成名字数量（无上限，支持最大组合数）</label>
+            <div class="count-control" style="width: 100%; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <input type="number" id="generateCountInput" class="count-input" min="1" value="24" inputmode="numeric" style="width: 96px;" />
+                <span class="count-unit">个</span>
+              </div>
+              <button type="button" class="count-max-btn" id="fillMaxCountBtn">填入最大组合数</button>
+            </div>
+          </div>
+          <div>
+            <label for="wuxingSelect" class="field-label">五行筛选（可选）</label>
+            <select id="wuxingSelect" class="select-input">
+              <option value="all">不限五行</option>
+              <option value="金">名含「金」</option>
+              <option value="木">名含「木」</option>
+              <option value="水">名含「水」</option>
+              <option value="火">名含「火」</option>
+              <option value="土">名含「土」</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3 class="settings-section-title">父母避讳字与家族字辈</h3>
+        <div>
+          <label for="tabooInput" class="field-label">父母名字 / 避讳字（支持空格、,、/、顿号分隔，写入即严格避用）</label>
+          <input type="text" id="tabooInput" class="text-input" placeholder="例如：明华, 晓敏 / 建国 芳" autocomplete="off" />
+          <p class="rule-hint" id="tabooFeedback">未设置避讳字。</p>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <label for="generationInput" class="field-label">家族字辈排辈（选填，例如这一辈带「佳」）</label>
+          <div class="gen-inline-row">
+            <input type="text" id="generationInput" class="text-input gen-char-input" maxlength="1" placeholder="如：佳" autocomplete="off" />
+            <select id="generationPosSelect" class="select-input" aria-label="字辈位置">
+              <option value="any">位置不限（佳X / X佳）</option>
+              <option value="first">固定中间字（姓+佳+X）</option>
+              <option value="second">固定末尾字（姓+X+佳）</option>
+            </select>
+          </div>
+          <p class="rule-hint" id="genFeedback">填入字辈字后，系统会结合康熙全量字库与古诗词实时配名。</p>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="pref-tags-head">
+          <h3 class="settings-section-title" style="margin-bottom: 0;">取名偏好标签（多选 + 自定义）</h3>
+          <button type="button" class="text-btn" id="clearPrefTagsBtn" hidden>清空已选</button>
+        </div>
+        <div class="pref-tags-wrap" id="prefTagsWrap" role="group" aria-label="取名偏好标签"></div>
+        <div class="custom-tag-row">
+          <input type="text" id="customTagInput" class="text-input custom-tag-input" maxlength="10" placeholder="输入自定义偏好（如：向阳、清冷、星辰）回车添加…" autocomplete="off" />
+          <button type="button" class="ghost-btn" id="addCustomTagBtn">添加</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3 class="settings-section-title">避雷过滤开关</h3>
+        <div class="adv-switches">
+          <label class="switch-row">
+            <input type="checkbox" id="avoidPopularToggle" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-text">避开网红高频字（梓、萱、涵、桐、沐、汐、诺等）</span>
+          </label>
+          <label class="switch-row">
+            <input type="checkbox" id="avoidTabooHomophoneToggle" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-text">同时避开父母/避讳字的同音字</span>
+          </label>
+          <label class="switch-row">
+            <input type="checkbox" id="preferToneToggle" />
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-text">优先展示平仄起伏最佳组合</span>
+          </label>
+        </div>
+        <div class="quick-surname-row">
+          <span class="quick-label">快捷切换姓氏：</span>
+          <div class="quick-surnames" id="quickSurnames"></div>
+        </div>
+      </div>
+
+      <div class="settings-footer-bar">
+        <button type="button" class="seal-cta-btn" id="applySettingsBtn" style="width: 100%;">应用设定并查看名字</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 姓名综合评鉴报告抽屉 ==================== -->
   <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
   <aside class="detail-drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
     <div class="drawer-head">
@@ -392,12 +403,28 @@
     <div class="drawer-body" id="drawerBody"></div>
   </aside>
 
+  <!-- ==================== 宣纸书签分享海报弹窗 ==================== -->
+  <div class="drawer-backdrop" id="posterBackdrop" hidden></div>
+  <div class="poster-modal" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="posterModalTitle">宣纸书签分享海报</h2>
+      <button type="button" class="icon-close-btn" id="closePosterBtn" aria-label="关闭海报">✕</button>
+    </div>
+    <div class="poster-modal-body">
+      <img id="posterPreviewImg" class="poster-preview-img" alt="宝宝名字宣纸书签海报" />
+      <p class="poster-tip">手机微信内可直接长按上方书签图保存，转发到家族群或小红书讨论。</p>
+      <div class="poster-actions">
+        <a id="posterDownloadLink" class="seal-cta-btn" download="初见起名书签.png" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">下载高清书签图 (PNG)</a>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p><b>初见起名评鉴系统</b> · 开源历法与典籍引擎：<code>lunar-javascript</code>（MIT 真节气四柱）、<code>pinyin-pro</code>（MIT 全量姓氏拼音）、<code>chinese-poetry</code>（MIT 970 篇完整诗经/楚辞/唐诗/宋词）、《康熙字典》14,631 字笔画五行库与 125 三才生肖库（BSD-2-Clause）。</p>
-      <p class="footer-note">全部演算均在本地浏览器完成，不上传任何隐私数据；传统数理、八字与卦象仅供参考，建议综合音律、字义与家人共识定夺。</p>
+      <p><b>初见 · 女宝宝典籍起名</b> · 集成 <code>lunar-javascript</code>（真节气四柱）、<code>pinyin-pro</code>（姓氏拼音）、<code>chinese-poetry</code>（970 篇完整诗经/楚辞/唐诗/宋词）与 14,631 字《康熙字典》五行笔画库。</p>
+      <p class="footer-note">所有演算均在本地浏览器完成，零广告、免登录、不上传隐私；传统数理与卦象仅供参考。</p>
     </div>
   </footer>
 
