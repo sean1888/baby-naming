@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#F7F6F2" />
   <title>初见 · 典籍起名评鉴系统</title>
   <meta name="description" content="专业中文女宝宝起名与姓名评鉴系统：集成真节气四柱八字、14,631 字康熙笔画五行字库、三才五格、周易本变卦及 970 篇完整《诗经》《楚辞》《唐诗》《宋词》典籍检索。" />
-  <script type="module" crossorigin src="./assets/index-BESaXRNj.js"></script>
+  <script type="module" crossorigin src="./assets/index-Cei1lk8Z.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-pinyin-C2vDp2iG.js">
   <link rel="modulepreload" crossorigin href="./assets/vendor-lunar-B2qY_kRP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BsjLX6c3.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BOWIhhXQ.css">
 </head>
 <body>
   <!-- 顶部单行导航 -->
@@ -22,7 +22,7 @@
       <nav class="main-nav" aria-label="主导航">
         <button type="button" class="nav-link is-active" data-view="explore">名家精选</button>
         <button type="button" class="nav-link" data-view="poetry">典籍取名</button>
-        <button type="button" class="nav-link" data-view="custom">自由试评</button>
+        <button type="button" class="nav-link" data-view="custom">查出处 / 试评</button>
         <button type="button" class="nav-link" data-view="shortlist">
           心动清单<span class="nav-count" id="navShortlistCount">0</span>
         </button>
@@ -250,11 +250,11 @@
       <div class="names-grid" id="poetryGrid" style="margin-top: 18px;"></div>
     </section>
 
-    <!-- ==================== 视图三：自由试评（14,631 字全量康熙字库） ==================== -->
+    <!-- ==================== 视图三：按字查出处 & 自起名评鉴 ==================== -->
     <section class="view-section" id="view-custom" aria-labelledby="customHeading" hidden>
       <div class="section-intro">
-        <h2 id="customHeading">全量字库自由试评</h2>
-        <p>内置 14,631 字《康熙字典》笔画/部首/五行库与 970 篇古诗词倒排索引。输入任意 1–2 个汉字，即刻生成完整米字格、三才五格、周易本变卦与古诗文出处评鉴报告。</p>
+        <h2 id="customHeading">按字查出处 &amp; 自起名评鉴</h2>
+        <p>输入自己想到的 1–2 个名字用字（或完整姓名），既能一键评估这个名字起得好不好（米字格、八字五行、三才五格、周易本变卦、重名与避讳），也能实时检索 970 篇《诗经》《楚辞》《唐诗》《宋词》中的所有真实出处与原诗。</p>
       </div>
 
       <div class="custom-lab">
@@ -264,22 +264,41 @@
             <div class="custom-surname-display" id="customSurnameDisplay">杜</div>
           </div>
           <div class="custom-input-box">
-            <label for="customNameInput" class="field-label">输入想评鉴的名字（任意 1–2 个汉字）</label>
-            <input type="text" id="customNameInput" class="custom-name-input" maxlength="2" placeholder="例如：依雯、知微、清晏、疏影" autocomplete="off" />
+            <label for="customNameInput" class="field-label">输入自己起的名字或单字（1–2 个字，也可直接输全名）</label>
+            <input type="text" id="customNameInput" class="custom-name-input" maxlength="4" placeholder="例如：依雯、佳宁、知微、清" autocomplete="off" />
           </div>
-          <button type="button" class="primary-btn custom-eval-btn" id="runCustomEvalBtn">生成评鉴报告</button>
+          <button type="button" class="primary-btn custom-eval-btn" id="runCustomEvalBtn">查出处并评鉴</button>
         </div>
 
         <div class="custom-examples">
-          <span class="quick-label">快速试评示例：</span>
+          <span class="quick-label">快速试查：</span>
           <button type="button" class="text-btn custom-sample" data-sample="依雯">依雯</button>
+          <button type="button" class="text-btn custom-sample" data-sample="佳宁">佳宁</button>
           <button type="button" class="text-btn custom-sample" data-sample="知微">知微</button>
           <button type="button" class="text-btn custom-sample" data-sample="清晏">清晏</button>
-          <button type="button" class="text-btn custom-sample" data-sample="舒窈">舒窈</button>
-          <button type="button" class="text-btn custom-sample" data-sample="一诺">一诺（看爆款预警）</button>
+          <button type="button" class="text-btn custom-sample" data-sample="舒">单字「舒」</button>
         </div>
       </div>
 
+      <!-- 按字查古籍出处结果区 -->
+      <div class="source-lookup-panel" id="sourceLookupPanel" hidden>
+        <div class="source-lookup-head">
+          <div>
+            <h3 id="sourceLookupTitle">古籍出处检索结果</h3>
+            <p class="rule-hint" id="sourceLookupStats" style="margin-top: 2px;"></p>
+          </div>
+          <div class="segmented" id="sourceBookSegmented" role="tablist" aria-label="出处典籍筛选">
+            <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-srcbook="-1">全部典籍</button>
+            <button type="button" class="seg-item" role="tab" aria-selected="false" data-srcbook="0">《诗经》</button>
+            <button type="button" class="seg-item" role="tab" aria-selected="false" data-srcbook="1">《楚辞》</button>
+            <button type="button" class="seg-item" role="tab" aria-selected="false" data-srcbook="2">《唐诗》</button>
+            <button type="button" class="seg-item" role="tab" aria-selected="false" data-srcbook="3">《宋词》</button>
+          </div>
+        </div>
+        <div class="source-results-list" id="sourceResultsList"></div>
+      </div>
+
+      <!-- 自起名六维好坏完整评鉴报告 -->
       <div id="customResultContainer" class="custom-result-container"></div>
     </section>
 
@@ -319,7 +338,7 @@
   <nav class="mobile-tabbar" aria-label="移动端导航">
     <button type="button" class="tabbar-item is-active" data-view="explore"><span>精选</span></button>
     <button type="button" class="tabbar-item" data-view="poetry"><span>典籍</span></button>
-    <button type="button" class="tabbar-item" data-view="custom"><span>试评</span></button>
+    <button type="button" class="tabbar-item" data-view="custom"><span>查出处</span></button>
     <button type="button" class="tabbar-item" data-view="shortlist"><span>清单(<b id="mobileShortlistCount">0</b>)</span></button>
   </nav>
 
