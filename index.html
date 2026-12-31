@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#F7F6F2" />
   <title>初见 · 典籍起名评鉴系统</title>
   <meta name="description" content="专业中文女宝宝起名与姓名评鉴系统：集成真节气四柱八字、14,631 字康熙笔画五行字库、三才五格、周易本变卦及 970 篇完整《诗经》《楚辞》《唐诗》《宋词》典籍检索。" />
-  <script type="module" crossorigin src="./assets/index-CRxuaa4Z.js"></script>
+  <script type="module" crossorigin src="./assets/index-DHXiP3A7.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-pinyin-C2vDp2iG.js">
   <link rel="modulepreload" crossorigin href="./assets/vendor-lunar-B2qY_kRP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-xrvKIebD.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Bop9HrVh.css">
 </head>
 <body>
   <!-- 顶部单行导航 -->
@@ -161,16 +161,16 @@
               id="generateCountInput"
               class="count-input"
               min="1"
-              max="100"
-              value="12"
+              value="24"
               inputmode="numeric"
             />
             <span class="count-unit">个</span>
+            <button type="button" class="count-max-btn" id="fillMaxCountBtn" title="填入当前最大排列组合总数">最大</button>
           </div>
           <button type="button" class="ghost-btn" id="toggleAdvancedBtn" aria-expanded="false" aria-controls="advancedPanel">
             五行 / 同音 / 爆款设置<span class="active-filter-dot" id="activeFilterDot" hidden></span>
           </button>
-          <button type="button" class="primary-btn" id="shuffleBtn">生成 12 个名字</button>
+          <button type="button" class="primary-btn" id="shuffleBtn">生成 24 个名字</button>
         </div>
       </div>
 
@@ -225,6 +225,21 @@
 
       <div class="names-grid" id="namesGrid" aria-live="polite"></div>
 
+      <!-- 大批量分页导航栏（支持数千/数十万组合零卡顿翻页与导出） -->
+      <div class="pagination-bar" id="explorePagination" hidden>
+        <div class="pagination-info" id="explorePageInfo">第 1 / 1 页</div>
+        <div class="pagination-controls">
+          <button type="button" class="ghost-btn" id="prevPageBtn">上一页</button>
+          <label class="page-jump-wrap">
+            <span>跳至</span>
+            <input type="number" id="jumpPageInput" class="count-input" min="1" value="1" inputmode="numeric" />
+            <span>页</span>
+          </label>
+          <button type="button" class="ghost-btn" id="nextPageBtn">下一页</button>
+          <button type="button" class="ghost-btn" id="exportBatchBtn">导出本批名单(.txt)</button>
+        </div>
+      </div>
+
       <div class="empty-state" id="exploreEmpty" hidden>
         <h2>当前筛选条件下暂无匹配方案</h2>
         <p>可放宽筛选条件，或前往「典籍取名」从 970 篇古诗文实时抽取，或在「自由试评」直接评测任意 1–2 字组合。</p>
@@ -258,8 +273,7 @@
               id="poetryCountInput"
               class="count-input"
               min="1"
-              max="100"
-              value="12"
+              value="24"
               inputmode="numeric"
             />
             <span class="count-unit">个</span>
@@ -269,7 +283,7 @@
             <span class="switch-track" aria-hidden="true"></span>
             <span class="switch-text">优先补益八字喜用五行</span>
           </label>
-          <button type="button" class="primary-btn" id="regenPoetryBtn">生成 12 个典籍名</button>
+          <button type="button" class="primary-btn" id="regenPoetryBtn">生成 24 个典籍名</button>
         </div>
       </div>
 
