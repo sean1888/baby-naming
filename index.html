@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#F7F4EE" />
   <title>初见 · 女宝宝典籍起名书签</title>
   <meta name="description" content="现代东方新中式女宝宝起名与姓名评鉴：真实《诗经》《楚辞》《唐诗》《宋词》970篇典籍、14,631字康熙字典、真节气四柱八字、三才五格、周易本变卦与宣纸书签海报。" />
-  <script type="module" crossorigin src="./assets/index-DMYX7s8t.js"></script>
+  <script type="module" crossorigin src="./assets/index-IhPMHYFD.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-pinyin-C2vDp2iG.js">
   <link rel="modulepreload" crossorigin href="./assets/vendor-lunar-B2qY_kRP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-3UgV5DjQ.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-B8RfzPVk.css">
 </head>
 <body>
   <!-- 顶部单行极简导航 -->
@@ -73,7 +73,7 @@
         <div class="capsule-text" id="capsuleSummaryText">丙午马年 · 摩羯座 · 康熙标准 · 单双字全部 · 已避网红字 · 生成 24 个</div>
         <div class="capsule-actions">
           <button type="button" class="capsule-trigger" id="openSettingsDrawerBtn" aria-expanded="false" aria-controls="settingsDrawer">
-            生辰八字 / 字辈 / 避讳 / 数量设置
+            生辰八字 / 笔画 / 字辈 / 避讳 / 数量设置
             <span class="active-filter-dot" id="activeFilterDot" hidden></span>
           </button>
         </div>
@@ -306,11 +306,43 @@
             </div>
           </div>
           <div>
-            <span class="field-label">五格与起卦笔画口径</span>
+            <span class="field-label">五格与笔画口径</span>
             <div class="segmented" id="strokeModeSegmented" role="tablist" aria-label="笔画口径">
-              <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-mode="kangxi">康熙标准</button>
+              <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-mode="kangxi">康熙繁体</button>
               <button type="button" class="seg-item" role="tab" aria-selected="false" data-mode="simplified">现代简体</button>
             </div>
+          </div>
+        </div>
+
+        <!-- 按总笔画数筛选（含姓氏，支持精确画数或范围） -->
+        <div class="stroke-filter-block">
+          <div class="pref-tags-head" style="margin-bottom: 8px;">
+            <span class="field-label" style="margin-bottom: 0;">按总笔画数筛选（含姓氏，按当前口径计算）</span>
+            <div class="segmented" id="strokeFilterModeSegmented" role="tablist" aria-label="笔画筛选模式">
+              <button type="button" class="seg-item is-active" role="tab" aria-selected="true" data-sfmode="exact">精确画数</button>
+              <button type="button" class="seg-item" role="tab" aria-selected="false" data-sfmode="range">笔画范围</button>
+            </div>
+          </div>
+
+          <div id="strokeExactRow" class="stroke-input-row">
+            <input type="number" id="strokeExactInput" class="text-input" min="2" max="80" placeholder="输入总笔画数（如 24、28，留空不限）" inputmode="numeric" />
+            <button type="button" class="ghost-btn" id="clearStrokeFilterBtn" style="flex-shrink: 0;">不限</button>
+          </div>
+
+          <div id="strokeRangeRow" class="stroke-range-row" hidden>
+            <input type="number" id="strokeMinInput" class="text-input" min="2" max="80" placeholder="最少画数" inputmode="numeric" />
+            <span style="color: var(--ink-muted);">至</span>
+            <input type="number" id="strokeMaxInput" class="text-input" min="2" max="80" placeholder="最多画数" inputmode="numeric" />
+            <button type="button" class="ghost-btn" id="clearStrokeRangeBtn" style="flex-shrink: 0;">不限</button>
+          </div>
+
+          <div class="stroke-presets">
+            <span class="quick-label">快捷选画数：</span>
+            <button type="button" class="text-btn js-stroke-preset" data-min="" data-max="">不限</button>
+            <button type="button" class="text-btn js-stroke-preset" data-min="2" data-max="20">好写(≤20画)</button>
+            <button type="button" class="text-btn js-stroke-preset" data-min="21" data-max="30">均衡(21-30画)</button>
+            <button type="button" class="text-btn js-stroke-preset" data-exact="24">正好24画</button>
+            <button type="button" class="text-btn js-stroke-preset" data-exact="28">正好28画</button>
           </div>
         </div>
 
